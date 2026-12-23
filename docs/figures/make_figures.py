@@ -13,6 +13,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parents[1])]
 
+import artifact
 import computed
 import diagrams
 import results
@@ -46,6 +47,9 @@ FIGURES = {
     "results_boxes": results.results_boxes,
     "results_ablation": results.results_ablation,
     "results_regimes": results.results_regimes,
+    # the synthetic artifact test
+    "artifact": artifact.artifact,
+    "artifact_scenes": artifact.artifact_scenes,
 }
 """Name and drawing function; the order gives the figure numbers."""
 

@@ -15,6 +15,7 @@ python docs/figures/make_figures.py oracle solver      # some of them
 | [`style.py`](style.py) | palette, type sizes, and a small kit for block diagrams that reports text leaving its block or colliding |
 | [`diagrams.py`](diagrams.py) | block diagrams; the worked examples in them are computed with the package while drawing |
 | [`computed.py`](computed.py) | plots computed from the package, or from the measurements in [`validation`](../../validation) |
+| [`artifact.py`](artifact.py) | the synthetic artifact test, drawn from its stored files |
 | [`results.py`](results.py) | plots of the values reported in the paper, from [`reported.json`](../../mocs/data/reported.json) |
 
 The fonts fall back from Inter to Helvetica, Arial, Liberation Sans and DejaVu Sans.
@@ -118,3 +119,13 @@ Accounting, deficit and the other instruments on a real list. *Measured.* Explai
 ### Figure 22 · Regimes and tasks
 ![Regimes](fig22_results_regimes.png)
 *Reported.* Explained in [Reported results](../results.md#crowding).
+
+## The synthetic artifact test
+
+### Figure 23 · Two checkers
+![Artifact test](fig23_artifact.png)
+(a) The stored scenes, solved twice. (b) The chain on rendered crowds and what is computed again. Explained in [Verification](../verification.md#synthetic-artifact-test).
+
+### Figure 24 · The stored scenes
+![Scenes](fig24_artifact_scenes.png)
+Objects, hypotheses and effective targets, read from the stored files. Explained in [Synthetic artifact test](../../validation/synthetic/README.md#the-scenes).

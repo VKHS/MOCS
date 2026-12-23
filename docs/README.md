@@ -15,6 +15,7 @@ Read the pages in this order for the full method, or start from the question you
 | [Reported results](results.md) | What does the paper report? |
 | [Reproduction](reproduction.md) | How do I install, convert data, train, monitor and collect? |
 | [Verification](verification.md) | How do I know that the code does what the paper says? |
+| [Synthetic artifact test](../validation/synthetic/README.md) | What does the code compute on scenes small enough to solve by hand, and on rendered crowds? |
 | [Figures](figures/README.md) | All figures with their captions, and how to redraw them |
 
 ## Vocabulary

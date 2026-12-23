@@ -38,6 +38,7 @@
 | `hosts/` | similarities, target builder, YOLO26, decoder hosts | Section III, Table S9 |
 | `evaluation/` | official, exact and pedestrian metrics | Proposition 2 |
 | `diagnostics/` | accounting, headroom, deficit, edits, wedge share, census, drift | Sections II-E, IV-B |
+| `data/` | converters, rendered crowds, prediction lists, reported values | Section IV-A |
 | `stats.py` | paired intervals, equivalence, Holm, crossed bootstrap, Shapley | Tables S4, S10, S24 |
 | `verify.py` | the paper's instances and enumerations | see [Verification](verification.md) |
 

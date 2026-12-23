@@ -24,8 +24,9 @@ Python 3.10 or newer. The core needs numpy, scipy and PyYAML; `train` adds PyTor
 Check the installation:
 
 ```bash
-python -m mocs verify      # the paper's instances and enumerations, about a minute
-python -m pytest           # unit and integration tests, about two minutes on a CPU
+python -m mocs verify                    # the paper's instances and enumerations, about a minute
+python validation/synthetic/verify.py    # stored scenes against an independent solution, a second
+python -m pytest                         # unit and integration tests, about four minutes on a CPU
 ```
 
 ## A first run in two minutes
@@ -36,6 +37,14 @@ SMOKE=1 bash scripts/run_all.sh
 
 trains the control, $`A^*_{\mathrm{full}}`$, MOCS and MOCS-2 for one epoch each on the eight images of COCO8, on a CPU, with two seeds, then decodes, evaluates and diagnoses every checkpoint and writes the summary. It checks that the chain executes on your machine. The numbers of such a run carry no information about accuracy.
 
+Without a network, or to have every number checked as well, run the chain on rendered crowds:
+
+```bash
+SYNTHETIC=1 bash scripts/run_all.sh
+```
+
+This renders 128 training and 24 validation images, trains a base detector from random weights, fine-tunes the same four recipes from it with two seeds, and ends with [`check_job.py`](../validation/synthetic/check_job.py), which computes the metrics, the diagnostics and the table again from the annotation and prediction files. It takes about eight minutes on two cores. [Synthetic artifact test](../validation/synthetic/README.md#synthetic-job) describes the checks.
+
 ## Datasets
 
 | Dataset | Preparation | Layout expected at the source |
@@ -45,6 +54,7 @@ trains the control, $`A^*_{\mathrm{full}}`$, MOCS and MOCS-2 for one epoch each 
 | CrowdPose | `python -m mocs convert crowdpose --source CrowdPose --output datasets/crowdpose` | `json/crowdpose_trainval.json`, `json/crowdpose_test.json`, `images/` |
 | MOT20 | `python -m mocs convert mot20 --source MOT20 --output datasets/mot20_01 --held-out MOT20-01` | `train/MOT20-0x/{gt,img1,seqinfo.ini}` |
 | any YOLO dataset | `python -m mocs convert yolo --source data.yaml --output annotations.json` | the dataset YAML of the host |
+| rendered crowds | `python -m mocs synthesize --output datasets/synthetic` | none; `--train`, `--val`, `--size` and `--seed` choose the set |
 
 A converter writes text labels for the trainer, `annotations/<split>.json` in COCO format for the evaluators, `data.yaml`, and links to the images. Ignore regions appear in the annotation file with `iscrowd = 1` and not in the labels.
 
@@ -99,6 +109,7 @@ mkdir -p logs && sbatch --gpus=1 scripts/run_all.sh      # cluster; add --accoun
 | `DEVICE` | `0` | passed to the trainer |
 | `EXTRA` | empty | further trainer settings, for example `workers=16 cache=ram` |
 | `COCO_ROOT`, `CROWDHUMAN_ROOT` | `datasets/coco`, `datasets/crowdhuman` | where the evaluation reads annotations |
+| `SYNTHETIC_SIZE`, `SYNTHETIC_RENDER`, `SYNTHETIC_BASE` | `192`, empty, empty | synthetic job only: side of the images, further settings of `synthesize`, further trainer settings of the base detector |
 
 A finished run is skipped. So the same command resumes an interrupted chain, a job that hits its time limit is simply submitted again, and subsets can run on different GPUs:
 

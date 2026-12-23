@@ -123,8 +123,9 @@ cd MOCS
 python -m venv .venv && . .venv/bin/activate
 pip install -e ".[train,figures,dev]"
 
-python -m mocs verify             # instances and propositions of the paper, one minute
-SMOKE=1 bash scripts/run_all.sh   # the whole chain on eight images, on a CPU
+python -m mocs verify                    # instances and propositions of the paper, one minute
+python validation/synthetic/verify.py    # stored scenes against an independent solution, one second
+SMOKE=1 bash scripts/run_all.sh          # the whole chain on eight images, on a CPU
 ```
 
 `pip install -e .` alone installs the matching core, the evaluators and the diagnostics without PyTorch. A C++ compiler is optional and speeds up labelling.
@@ -218,6 +219,7 @@ YOLO26-n, five seeds, end-to-end decoding. $`A^*_{\mathrm{full}}`$ is an assignm
 ## Checks
 
 - `python -m mocs verify` recomputes the instances printed in the paper and tests its propositions by enumeration. All 149 quantities agree ([report](validation/REPORT.md)).
+- The [synthetic artifact test](validation/synthetic/README.md) stores 17 invented scenes with everything this code computes on them. A checker that shares no code with the package solves them again by looking at every case and compares 6,786 values. Its second part, `SYNTHETIC=1 bash scripts/run_all.sh`, runs the complete chain on rendered crowds without a download, and another independent checker computes every number of that job again.
 - `python -m pytest` tests the modules, the YOLO26 integration for boxes, keypoints and masks, training runs, converters and scripts, and executes the Python examples of this documentation.
 - With the released checkpoint and COCO annotations, the repository measured the sharing census of COCO val2017 (3.489%), a diagnosis of a real list, and labelling times ([measurements](docs/verification.md#measurements-made-with-this-repository)).
 
@@ -232,13 +234,13 @@ mocs/
   stage_d.py     optional teacher on RoI features
   evaluation/    AP under the official and the exact matcher, MR^-2, JI
   diagnostics/   gap accounting, headroom, candidate deficit, sharing census, drift
-  data/          dataset converters, prediction lists, reported values
+  data/          dataset converters, rendered crowds, prediction lists, reported values
   verify.py      the paper's instances and propositions
 configs/         data files and recipe files
 scripts/         run_all.sh, collect.py, synthetic_crowds.py
-docs/            twelve pages and twenty-two figures with the scripts that draw them
+docs/            twelve pages and twenty-four figures with the scripts that draw them
 tests/           unit, integration and documentation tests
-validation/      verification report and measurements
+validation/      verification report, measurements, and the synthetic artifact test
 ```
 
 ![Modules and their dependencies](docs/figures/fig14_code_map.png)

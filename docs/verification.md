@@ -2,19 +2,21 @@
 
 [Documentation index](README.md) · before: [Reproduction](reproduction.md)
 
-- [Three layers](#three-layers)
+- [Four layers](#four-layers)
 - [Statements and instances](#statements-and-instances)
+- [Synthetic artifact test](#synthetic-artifact-test)
 - [Software tests](#software-tests)
 - [Measurements made with this repository](#measurements-made-with-this-repository)
 - [What is not part of the repository](#what-is-not-part-of-the-repository)
 
-## Three layers
+## Four layers
 
 | Layer | Question | Command | Time on one core |
 |---|---|---|---|
 | statements | Does the package reproduce the instances the paper prints, and do its propositions hold on enumerated cases? | `python -m mocs verify --output validation` | 1 minute |
-| software | Do the modules, the host integration, the trainer and the scripts behave as documented? | `python -m pytest` | 2 minutes |
-| execution | Does the complete chain run on this machine? | `SMOKE=1 bash scripts/run_all.sh` | 2 minutes |
+| artifact | Does a second program, written without this package, arrive at the same values? | `python validation/synthetic/verify.py` | 1 second |
+| software | Do the modules, the host integration, the trainer and the scripts behave as documented? | `python -m pytest` | 4 minutes |
+| execution | Does the complete chain run on this machine, and are its numbers right? | `SYNTHETIC=1 bash scripts/run_all.sh`, or `SMOKE=1` with COCO8 | 8 minutes, 2 minutes |
 
 The statement report is in [`validation/REPORT.md`](../validation/REPORT.md): 149 quantities, all in agreement, with the compiled kernel and on the Python reference alone (`MOCS_NATIVE=0`). Of these, 142 are compared with a value that the paper prints or that a statement implies. Seven are counts, marked with a dash, that show how often an enumeration met the case it is about. The same checks are part of the test suite.
 
@@ -67,6 +69,16 @@ Run one check with `python -m mocs verify --only <name>`.
 | `conflicts` | Propositions 19 and 20(iii) | random multi-class images |
 | `kernel_agreement` | implementation | the compiled kernel against the Python reference |
 
+## Synthetic artifact test
+
+![Two programs solve the stored scenes and are compared; a second checker follows the chain of the synthetic job](figures/fig23_artifact.png)
+
+**Figure 23.** (a) Seventeen stored scenes, solved by the package and by a checker that shares no code with it. (b) The complete chain on rendered crowds, and the checker that computes every number of it again.
+
+The statement report above runs on the package's own functions. The artifact test does not. Its scenes are small enough to look at every subset of the boxes, every valid target and every assignment, so [`verify.py`](../validation/synthetic/verify.py) needs neither augmenting paths nor a linear program nor a tensor library. It works on fractions, accepts a stored proof only through weak duality, and takes gradients as finite differences.
+
+The tests turn the question around and ask what the checker would miss. They change every stored value, every input that has an effect, and 28 places in the package itself; the checker finds all of them. [The page of the test](../validation/synthetic/README.md) lists the scenes, the contents of the records and the checks.
+
 ## Software tests
 
 | File | Covers |
@@ -75,12 +87,14 @@ Run one check with `python -m mocs verify --only <name>`.
 | `test_core.py` | profiles, graphs, oracle, chains, projection, tampered certificates, node caps, presolve, kernel against reference, assignments, effective target |
 | `test_losses.py` | sorting term against automatic differentiation of the formula, memory, background sampling, coupling, hinge |
 | `test_builder.py` | batched targets against the per-image reference, threads, empty images, destinations, OKS and mask kernels |
-| `test_yolo26.py` | boxes, keypoints and masks: one training step reaches every weight; the control equals the released loss; coupling changes no value; uninstalling restores the released model; parameter counts |
+| `test_yolo26.py` | boxes, keypoints and masks: one training step reaches every weight; the control equals the released loss; coupling changes no value; 16-bit predictions change no similarity; uninstalling restores the released model; parameter counts |
 | `test_decoder.py` | the criterion for decoder-based hosts |
 | `test_training.py` | training through the host's trainer, export, restart with second layers, stage D |
 | `test_evaluation.py` | official AP against `pycocotools`, both matchers, MR⁻², JI |
 | `test_diagnostics.py` | census, keypoint bounds, wedge share, accounting, headroom, deficit, configurations, statistics |
 | `test_data.py`, `test_cli.py`, `test_scripts.py` | converters, commands, the run script and the collector |
+| `test_synthetic_artifact.py` | the stored scenes: written again by both code paths, AP against `pycocotools`, changed values, changed inputs, planted faults |
+| `test_synthetic_job.py` | rendered crowds, a small job through the run script, predictions decoded a second time, 29 changes to its files |
 | `test_docs.py` | links, figures and Python examples of this documentation, result tables against the stored values |
 
 ## Measurements made with this repository
@@ -93,6 +107,7 @@ Stored in [`validation`](../validation):
 | `coco_val2017_census.json` | certified shareable mass of COCO val2017: 36,335 objects, 86,099 same-class pairs, 3.489% |
 | `coco128_released_yolo26n.json` | evaluation, diagnosis and target statistics of the released YOLO26-n on COCO128 |
 | `synthetic_crowds.json` | edits, routing rules and labelling times on synthetic crowds |
+| `synthetic/` | the stored scenes and records of the [synthetic artifact test](#synthetic-artifact-test) |
 
 They were made with the versions in [`requirements.txt`](../requirements.txt) on an Intel Xeon at 2.1 GHz.
 
