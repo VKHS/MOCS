@@ -1,0 +1,83 @@
+{
+ "scene": "14-free-though-matched",
+ "ladder": {
+  "q": {"overlap": {"A": 0.923077, "B": 0.470588, "C": 0.242236}, "depth": {"A": 9}},
+  "p": {"overlap": {"A": 0.41844, "B": 0.980198, "C": 0.612903}, "depth": {"B": 10, "C": 3}},
+  "q2": {"overlap": {"A": 0.333333, "B": 0.818182, "C": 0.73913}, "depth": {"B": 7, "C": 5}}
+ },
+ "left_out": {},
+ "level": {
+  "q": {"released": 0.923, "assigned": 0.9, "assigned_nearest": 0.9, "greedy": 0.9, "projected": 0.9, "effective": 0.9, "strict": 0.9},
+  "p": {"released": 0.98, "assigned": 1.0, "assigned_nearest": 1.0, "greedy": 1.0, "projected": 1.0, "effective": 1.0, "strict": 1.0},
+  "q2": {"released": 0.0, "assigned": 0.5, "assigned_nearest": 0.5, "greedy": 0.5, "projected": 0.5, "effective": 0.5, "strict": 0.5}
+ },
+ "partner": {"q": "A", "p": "B", "q2": "C"},
+ "support": [],
+ "executed": ["p", "q", "q2"],
+ "objective": {"greedy": 3.717, "projected": 3.717},
+ "assignment": {"assigned": {"p": "B", "q2": "C", "q": "A"}, "assigned_nearest": {"p": "B", "q2": "C", "q": "A"}},
+ "thresholds": {
+  "0.50": {"rank": 3, "matching": {"q": "A", "p": "B", "q2": "C"}, "free": [], "unreached": 0, "filtered": 0, "competition": 0, "official": ["p", "q", "q2"], "maximum": ["p", "q", "q2"]},
+  "0.55": {"rank": 3, "matching": {"q": "A", "p": "B", "q2": "C"}, "free": [], "unreached": 0, "filtered": 0, "competition": 0, "official": ["p", "q", "q2"], "maximum": ["p", "q", "q2"]},
+  "0.60": {"rank": 3, "matching": {"q": "A", "p": "B", "q2": "C"}, "free": [], "unreached": 0, "filtered": 0, "competition": 0, "official": ["p", "q", "q2"], "maximum": ["p", "q", "q2"]},
+  "0.65": {"rank": 3, "matching": {"q": "A", "p": "B", "q2": "C"}, "free": [], "unreached": 0, "filtered": 0, "competition": 0, "official": ["p", "q", "q2"], "maximum": ["p", "q", "q2"]},
+  "0.70": {"rank": 3, "matching": {"q": "A", "p": "B", "q2": "C"}, "free": [], "unreached": 0, "filtered": 0, "competition": 0, "official": ["p", "q", "q2"], "maximum": ["p", "q", "q2"]},
+  "0.75": {"rank": 2, "matching": {"q": "A", "p": "B"}, "free": ["C"], "unreached": 1, "filtered": 0, "competition": 0, "official": ["p", "q"], "maximum": ["p", "q"]},
+  "0.80": {"rank": 2, "matching": {"q": "A", "p": "B"}, "free": ["C"], "unreached": 1, "filtered": 0, "competition": 0, "official": ["p", "q"], "maximum": ["p", "q"]},
+  "0.85": {"rank": 2, "matching": {"q": "A", "p": "B"}, "free": ["C"], "unreached": 1, "filtered": 0, "competition": 0, "official": ["p", "q"], "maximum": ["p", "q"]},
+  "0.90": {"rank": 2, "matching": {"q": "A", "p": "B"}, "free": ["C"], "unreached": 1, "filtered": 0, "competition": 0, "official": ["p", "q"], "maximum": ["p", "q"]},
+  "0.95": {"rank": 1, "matching": {"p": "B"}, "free": ["A", "C"], "unreached": 2, "filtered": 0, "competition": 0, "official": ["p"], "maximum": ["p"]}
+ },
+ "components": [
+  {
+   "hypotheses": ["p", "q2"],
+   "objects": ["B", "C"],
+   "valid_targets": 1,
+   "closed_by": "nested",
+   "gap": 0.0,
+   "certificate": [
+    {
+     "fixed": [],
+     "proves": "bound",
+     "dual": {
+      "member": {},
+      "rank": {"0.50": 150000000, "0.55": 150000000, "0.60": 150000000, "0.65": 150000000, "0.70": 150000000, "0.75": 2040000000, "0.80": 150000000},
+      "object": {},
+      "nested": {}
+     }
+    }
+   ]
+  },
+  {
+   "hypotheses": ["q"],
+   "objects": ["A"],
+   "valid_targets": 1,
+   "closed_by": "one_object",
+   "gap": 0.0,
+   "certificate": [
+    {
+     "fixed": [],
+     "proves": "bound",
+     "dual": {"member": {}, "rank": {}, "object": {}, "nested": {}}
+    }
+   ]
+  }
+ ],
+ "training": {"box_loss": [["p", "B", 1.0], ["q", "A", 0.9]], "hinge": []},
+ "second_boxes": {
+  "destination": {"0": "B", "1": "C"},
+  "partner": {"q": "A", "p": "B"},
+  "thresholds": {
+   "0.50": {"matching": {"q": "A", "p": "B"}, "free": ["B", "C"]},
+   "0.55": {"matching": {"q": "A", "p": "B"}, "free": ["B", "C"]},
+   "0.60": {"matching": {"q": "A", "p": "B"}, "free": ["B", "C"]},
+   "0.65": {"matching": {"q": "A", "p": "B"}, "free": ["C"]},
+   "0.70": {"matching": {"q": "A", "p": "B"}, "free": ["C"]},
+   "0.75": {"matching": {"q": "A", "p": "B"}, "free": ["C"]},
+   "0.80": {"matching": {"q": "A", "p": "B"}, "free": ["C"]},
+   "0.85": {"matching": {"q": "A", "p": "B"}, "free": ["C"]},
+   "0.90": {"matching": {"q": "A", "p": "B"}, "free": ["C"]},
+   "0.95": {"matching": {"p": "B"}, "free": ["A", "C"]}
+  }
+ }
+}

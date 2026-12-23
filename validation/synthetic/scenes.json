@@ -1,0 +1,896 @@
+[
+ {
+  "scene": "01-one-object",
+  "shows": "Duplicates of one object. The best placed box carries the level, not the best scored one. The host's positive is another box and keeps the host's target (exception 1).",
+  "objects": {"A": {"class": "person", "box": [200, 100, 300, 300]}},
+  "hypotheses": {
+   "a": {
+    "anchor": 0,
+    "hypothesis": 1,
+    "class": "person",
+    "box": [204, 100, 304, 300],
+    "logit": 0.21,
+    "host": null
+   },
+   "b": {
+    "anchor": 1,
+    "hypothesis": 1,
+    "class": "person",
+    "box": [193, 100, 293, 300],
+    "logit": 1.51,
+    "host": {"object": "A", "target": 0.869}
+   },
+   "c": {
+    "anchor": 2,
+    "hypothesis": 1,
+    "class": "person",
+    "box": [225, 100, 325, 300],
+    "logit": -0.81,
+    "host": null
+   },
+   "d": {
+    "anchor": 3,
+    "hypothesis": 1,
+    "class": "person",
+    "box": [500, 120, 560, 280],
+    "logit": -1.21,
+    "host": null
+   }
+  }
+ },
+ {
+  "scene": "02-on-the-thresholds",
+  "shows": "Ten objects whose boxes overlap them by exactly 0.50, 0.55, ..., 0.95. A pair on a threshold is feasible there.",
+  "objects": {
+   "A": {"class": "person", "box": [20, 100, 60, 180]},
+   "B": {"class": "person", "box": [80, 100, 120, 180]},
+   "C": {"class": "person", "box": [140, 100, 180, 180]},
+   "D": {"class": "person", "box": [200, 100, 240, 180]},
+   "E": {"class": "person", "box": [260, 100, 300, 180]},
+   "F": {"class": "person", "box": [320, 100, 360, 180]},
+   "G": {"class": "person", "box": [380, 100, 420, 180]},
+   "H": {"class": "person", "box": [440, 100, 480, 180]},
+   "I": {"class": "person", "box": [500, 100, 540, 180]},
+   "J": {"class": "person", "box": [560, 100, 600, 180]}
+  },
+  "hypotheses": {
+   "a": {
+    "anchor": 0,
+    "hypothesis": 1,
+    "class": "person",
+    "box": [20, 100, 40, 180],
+    "logit": 0.31,
+    "host": {"object": "A", "target": 0.5}
+   },
+   "b": {
+    "anchor": 1,
+    "hypothesis": 1,
+    "class": "person",
+    "box": [80, 100, 102, 180],
+    "logit": -0.62,
+    "host": {"object": "B", "target": 0.55}
+   },
+   "c": {
+    "anchor": 2,
+    "hypothesis": 1,
+    "class": "person",
+    "box": [140, 100, 164, 180],
+    "logit": 1.13,
+    "host": {"object": "C", "target": 0.6}
+   },
+   "d": {
+    "anchor": 3,
+    "hypothesis": 1,
+    "class": "person",
+    "box": [200, 100, 226, 180],
+    "logit": 0.05,
+    "host": {"object": "D", "target": 0.65}
+   },
+   "e": {
+    "anchor": 4,
+    "hypothesis": 1,
+    "class": "person",
+    "box": [260, 100, 288, 180],
+    "logit": -1.44,
+    "host": {"object": "E", "target": 0.7}
+   },
+   "f": {
+    "anchor": 5,
+    "hypothesis": 1,
+    "class": "person",
+    "box": [320, 100, 350, 180],
+    "logit": 0.77,
+    "host": {"object": "F", "target": 0.75}
+   },
+   "g": {
+    "anchor": 6,
+    "hypothesis": 1,
+    "class": "person",
+    "box": [380, 100, 412, 180],
+    "logit": -0.27,
+    "host": {"object": "G", "target": 0.8}
+   },
+   "h": {
+    "anchor": 7,
+    "hypothesis": 1,
+    "class": "person",
+    "box": [440, 100, 474, 180],
+    "logit": 1.64,
+    "host": {"object": "H", "target": 0.85}
+   },
+   "i": {
+    "anchor": 8,
+    "hypothesis": 1,
+    "class": "person",
+    "box": [500, 100, 536, 180],
+    "logit": -0.95,
+    "host": {"object": "I", "target": 0.9}
+   },
+   "j": {
+    "anchor": 9,
+    "hypothesis": 1,
+    "class": "person",
+    "box": [560, 100, 598, 180],
+    "logit": 0.48,
+    "host": {"object": "J", "target": 0.95}
+   }
+  }
+ },
+ {
+  "scene": "03-two-people",
+  "shows": "Two overlapping persons and two boxes. Up to 0.60 box p has to take B so that q can have A; above, p holds A. The two objects of p become one regression partner and three support pairs.",
+  "objects": {
+   "A": {"class": "person", "box": [160, 100, 260, 300]},
+   "B": {"class": "person", "box": [186, 100, 286, 300]}
+  },
+  "hypotheses": {
+   "p": {
+    "anchor": 0,
+    "hypothesis": 1,
+    "class": "person",
+    "box": [164, 100, 260, 300],
+    "logit": 2.21,
+    "host": {"object": "A", "target": 0.96}
+   },
+   "q": {
+    "anchor": 1,
+    "hypothesis": 1,
+    "class": "person",
+    "box": [151, 100, 231, 300],
+    "logit": 0.11,
+    "host": null
+   }
+  }
+ },
+ {
+  "scene": "04-three-in-a-row",
+  "shows": "Three overlapping persons. When b enters at 0.55, c moves from B to C. No assignment of one object per box reaches the same level mass.",
+  "objects": {
+   "A": {"class": "person", "box": [150, 100, 250, 300]},
+   "B": {"class": "person", "box": [180, 100, 280, 300]},
+   "C": {"class": "person", "box": [212, 100, 312, 300]}
+  },
+  "hypotheses": {
+   "a": {
+    "anchor": 0,
+    "hypothesis": 1,
+    "class": "person",
+    "box": [147, 100, 247, 300],
+    "logit": 0.86,
+    "host": {"object": "A", "target": 0.942}
+   },
+   "b": {
+    "anchor": 1,
+    "hypothesis": 1,
+    "class": "person",
+    "box": [168, 100, 268, 300],
+    "logit": 1.39,
+    "host": null
+   },
+   "c": {
+    "anchor": 2,
+    "hypothesis": 1,
+    "class": "person",
+    "box": [186, 100, 286, 300],
+    "logit": 0.41,
+    "host": {"object": "B", "target": 0.887}
+   },
+   "d": {
+    "anchor": 3,
+    "hypothesis": 1,
+    "class": "person",
+    "box": [155, 100, 255, 300],
+    "logit": 2.25,
+    "host": null
+   },
+   "e": {
+    "anchor": 4,
+    "hypothesis": 1,
+    "class": "person",
+    "box": [340, 100, 390, 300],
+    "logit": -0.84,
+    "host": null
+   }
+  }
+ },
+ {
+  "scene": "05-confident-miss",
+  "shows": "The oracle in the order of the scores leaves the most confident box d without a level. The valid target nearest the predictions gives d a level and takes it from a.",
+  "objects": {
+   "A": {"class": "person", "box": [150, 100, 250, 300]},
+   "B": {"class": "person", "box": [183, 100, 283, 300]}
+  },
+  "hypotheses": {
+   "a": {
+    "anchor": 0,
+    "hypothesis": 1,
+    "class": "person",
+    "box": [145, 100, 245, 300],
+    "logit": 0.42,
+    "host": {"object": "A", "target": 0.905}
+   },
+   "b": {
+    "anchor": 1,
+    "hypothesis": 1,
+    "class": "person",
+    "box": [155, 100, 255, 300],
+    "logit": 0.19,
+    "host": {"object": "B", "target": 0.563}
+   },
+   "d": {
+    "anchor": 2,
+    "hypothesis": 1,
+    "class": "person",
+    "box": [130, 100, 230, 300],
+    "logit": 4.61,
+    "host": null
+   }
+  }
+ },
+ {
+  "scene": "06-identical-boxes",
+  "shows": "Three identical boxes between two persons. Two of them are true positives at every threshold up to 0.70, so two carry a level; the third adds nothing.",
+  "objects": {
+   "A": {"class": "person", "box": [150, 100, 250, 300]},
+   "B": {"class": "person", "box": [180, 100, 280, 300]}
+  },
+  "hypotheses": {
+   "s": {
+    "anchor": 0,
+    "hypothesis": 1,
+    "class": "person",
+    "box": [165, 100, 265, 300],
+    "logit": 1.17,
+    "host": {"object": "A", "target": 0.739}
+   },
+   "t": {
+    "anchor": 1,
+    "hypothesis": 1,
+    "class": "person",
+    "box": [165, 100, 265, 300],
+    "logit": 0.72,
+    "host": null
+   },
+   "u": {
+    "anchor": 2,
+    "hypothesis": 1,
+    "class": "person",
+    "box": [165, 100, 265, 300],
+    "logit": -0.33,
+    "host": null
+   }
+  }
+ },
+ {
+  "scene": "07-two-classes",
+  "shows": "The box of anchor 2 executes as a person and as a horse. It keeps the larger level (exception 2); k, which lost the horse to it, does not get the level back.",
+  "objects": {
+   "A": {"class": "person", "box": [150, 100, 250, 300]},
+   "B": {"class": "person", "box": [183, 100, 283, 300]},
+   "H": {"class": "horse", "box": [140, 130, 262, 300]}
+  },
+  "hypotheses": {
+   "d": {
+    "anchor": 0,
+    "hypothesis": 1,
+    "class": "person",
+    "box": [130, 100, 230, 300],
+    "logit": 4.55,
+    "host": null
+   },
+   "a": {
+    "anchor": 1,
+    "hypothesis": 1,
+    "class": "person",
+    "box": [145, 100, 245, 300],
+    "logit": 0.43,
+    "host": {"object": "A", "target": 0.905}
+   },
+   "b": {
+    "anchor": 2,
+    "hypothesis": 1,
+    "class": "person",
+    "box": [155, 100, 255, 300],
+    "logit": 0.22,
+    "host": {"object": "B", "target": 0.563}
+   },
+   "b.horse": {
+    "anchor": 2,
+    "hypothesis": 1,
+    "class": "horse",
+    "box": [155, 100, 255, 300],
+    "logit": -0.22,
+    "host": null
+   },
+   "k": {
+    "anchor": 3,
+    "hypothesis": 1,
+    "class": "horse",
+    "box": [170, 130, 290, 300],
+    "logit": -0.43,
+    "host": null
+   }
+  }
+ },
+ {
+  "scene": "08-false-alarms",
+  "shows": "One horse and four false alarms. The sorting term takes four background boxes per positive, the highest scored ones of the category in the whole batch: b and c, and both horse boxes of scene 07. It leaves d and e out.",
+  "objects": {"A": {"class": "horse", "box": [100, 130, 230, 280]}},
+  "hypotheses": {
+   "a": {
+    "anchor": 0,
+    "hypothesis": 1,
+    "class": "horse",
+    "box": [108, 128, 238, 282],
+    "logit": 1.06,
+    "host": {"object": "A", "target": 0.864}
+   },
+   "b": {
+    "anchor": 1,
+    "hypothesis": 1,
+    "class": "horse",
+    "box": [160, 130, 290, 280],
+    "logit": 1.87,
+    "host": null
+   },
+   "c": {
+    "anchor": 2,
+    "hypothesis": 1,
+    "class": "horse",
+    "box": [330, 120, 450, 270],
+    "logit": 0.64,
+    "host": null
+   },
+   "d": {
+    "anchor": 3,
+    "hypothesis": 1,
+    "class": "horse",
+    "box": [470, 140, 600, 280],
+    "logit": -0.71,
+    "host": null
+   },
+   "e": {
+    "anchor": 4,
+    "hypothesis": 1,
+    "class": "horse",
+    "box": [500, 60, 620, 190],
+    "logit": -1.15,
+    "host": null
+   }
+  }
+ },
+ {
+  "scene": "09-no-objects",
+  "shows": "An image without objects. No box has a level, both count as errors in the evaluation, and the pooled sorting term ranks the levels of the other images above them.",
+  "objects": {},
+  "hypotheses": {
+   "a": {
+    "anchor": 0,
+    "hypothesis": 1,
+    "class": "person",
+    "box": [140, 100, 240, 300],
+    "logit": 0.35,
+    "host": null
+   },
+   "b": {
+    "anchor": 1,
+    "hypothesis": 1,
+    "class": "person",
+    "box": [380, 100, 470, 300],
+    "logit": -0.58,
+    "host": null
+   }
+  }
+ },
+ {
+  "scene": "10-below-the-floor",
+  "shows": "Boxes a and c score below 0.001. Box a is a positive of the host, so the union admits it and it gets the level. Box c is not and stays out, which leaves B unreached. Box d scores 0.003 and is listed.",
+  "objects": {
+   "A": {"class": "person", "box": [100, 100, 200, 300]},
+   "B": {"class": "person", "box": [400, 100, 500, 300]},
+   "C": {"class": "person", "box": [540, 100, 630, 300]}
+  },
+  "hypotheses": {
+   "a": {
+    "anchor": 0,
+    "hypothesis": 1,
+    "class": "person",
+    "box": [102, 100, 202, 300],
+    "logit": -7.92,
+    "host": {"object": "A", "target": 0.961}
+   },
+   "b": {
+    "anchor": 1,
+    "hypothesis": 1,
+    "class": "person",
+    "box": [122, 100, 222, 300],
+    "logit": 0.56,
+    "host": null
+   },
+   "c": {
+    "anchor": 2,
+    "hypothesis": 1,
+    "class": "person",
+    "box": [404, 100, 504, 300],
+    "logit": -7.21,
+    "host": null
+   },
+   "d": {
+    "anchor": 3,
+    "hypothesis": 1,
+    "class": "person",
+    "box": [546, 100, 636, 300],
+    "logit": -5.84,
+    "host": null
+   }
+  }
+ },
+ {
+  "scene": "11-branching",
+  "shows": "Overlaps given as a table, like keypoint similarities. The linear program of this component has a fractional optimum 0.035 nats above the best valid target, so the solver branches and the proof has two leaves.",
+  "objects": {"A": {"class": "person"}, "B": {"class": "person"}, "C": {"class": "person"}, "D": {"class": "person"}},
+  "hypotheses": {
+   "a": {"anchor": 0, "hypothesis": 1, "class": "person", "logit": 0.7, "host": null},
+   "b": {
+    "anchor": 1,
+    "hypothesis": 1,
+    "class": "person",
+    "logit": 0.5,
+    "host": {"object": "D", "target": 0.87}
+   },
+   "c": {
+    "anchor": 2,
+    "hypothesis": 1,
+    "class": "person",
+    "logit": -0.5,
+    "host": {"object": "B", "target": 0.92}
+   },
+   "d": {"anchor": 3, "hypothesis": 1, "class": "person", "logit": -0.9, "host": null},
+   "e": {
+    "anchor": 4,
+    "hypothesis": 1,
+    "class": "person",
+    "logit": 0.6,
+    "host": {"object": "C", "target": 0.77}
+   },
+   "f": {"anchor": 5, "hypothesis": 1, "class": "person", "logit": 1.4, "host": null}
+  },
+  "similarity": {
+   "a": {"B": 0.67, "C": 0.78},
+   "b": {"D": 0.87},
+   "c": {"B": 0.92, "D": 0.72},
+   "d": {"A": 0.73, "B": 0.89, "C": 0.76, "D": 0.86},
+   "e": {"B": 0.52, "C": 0.77},
+   "f": {"B": 0.62, "C": 0.71, "D": 0.79}
+  }
+ },
+ {
+  "scene": "12-one-valid-target",
+  "shows": "Box c scores highest, and b with c is the best pair of boxes up to 0.75. Above, only a is feasible, so a valid target holds a at every threshold, and a leaves no object for c: there is one valid target.",
+  "objects": {
+   "A": {"class": "person", "box": [150, 100, 250, 300]},
+   "B": {"class": "person", "box": [185, 100, 285, 300]}
+  },
+  "hypotheses": {
+   "a": {
+    "anchor": 0,
+    "hypothesis": 1,
+    "class": "person",
+    "box": [146, 100, 246, 300],
+    "logit": 0.29,
+    "host": null
+   },
+   "b": {
+    "anchor": 1,
+    "hypothesis": 1,
+    "class": "person",
+    "box": [172, 100, 272, 300],
+    "logit": -0.17,
+    "host": null
+   },
+   "c": {
+    "anchor": 2,
+    "hypothesis": 1,
+    "class": "person",
+    "box": [138, 100, 238, 300],
+    "logit": 1.97,
+    "host": {"object": "A", "target": 0.786}
+   }
+  }
+ },
+ {
+  "scene": "13-second-boxes",
+  "shows": "Second hypotheses. The primaries d and c compete for three persons, so d2 is sent to B and c2 to C. The gate of f holds only its own object, so f2 has no destination and level 0. Nobody reaches E.",
+  "objects": {
+   "A": {"class": "person", "box": [100, 100, 200, 300]},
+   "B": {"class": "person", "box": [130, 100, 230, 300]},
+   "C": {"class": "person", "box": [162, 100, 262, 300]},
+   "D": {"class": "person", "box": [400, 100, 500, 300]},
+   "E": {"class": "person", "box": [540, 100, 620, 300]}
+  },
+  "hypotheses": {
+   "d": {
+    "anchor": 0,
+    "hypothesis": 1,
+    "class": "person",
+    "box": [105, 100, 205, 300],
+    "logit": 2.31,
+    "host": {"object": "A", "target": 0.905}
+   },
+   "c": {
+    "anchor": 1,
+    "hypothesis": 1,
+    "class": "person",
+    "box": [136, 100, 236, 300],
+    "logit": 0.93,
+    "host": {"object": "B", "target": 0.887}
+   },
+   "f": {
+    "anchor": 2,
+    "hypothesis": 1,
+    "class": "person",
+    "box": [403, 100, 503, 300],
+    "logit": 1.92,
+    "host": {"object": "D", "target": 0.942}
+   },
+   "d2": {
+    "anchor": 0,
+    "hypothesis": 2,
+    "class": "person",
+    "box": [124, 100, 224, 300],
+    "logit": 0.36,
+    "host": null
+   },
+   "c2": {
+    "anchor": 1,
+    "hypothesis": 2,
+    "class": "person",
+    "box": [157, 100, 257, 300],
+    "logit": -0.36,
+    "host": null
+   },
+   "f2": {
+    "anchor": 2,
+    "hypothesis": 2,
+    "class": "person",
+    "box": [408, 100, 508, 300],
+    "logit": -1.12,
+    "host": null
+   }
+  }
+ },
+ {
+  "scene": "14-free-though-matched",
+  "shows": "Primary p holds B at every threshold, so a rule that reads one matching would call B taken. Up to 0.60 p could take C instead, which makes B a free object, and q2 is sent there.",
+  "objects": {
+   "A": {"class": "person", "box": [100, 100, 200, 300]},
+   "B": {"class": "person", "box": [140, 100, 240, 300]},
+   "C": {"class": "person", "box": [165, 100, 265, 300]}
+  },
+  "hypotheses": {
+   "q": {
+    "anchor": 0,
+    "hypothesis": 1,
+    "class": "person",
+    "box": [104, 100, 204, 300],
+    "logit": 1.78,
+    "host": {"object": "A", "target": 0.923}
+   },
+   "p": {
+    "anchor": 1,
+    "hypothesis": 1,
+    "class": "person",
+    "box": [141, 100, 241, 300],
+    "logit": 2.04,
+    "host": {"object": "B", "target": 0.98}
+   },
+   "q2": {
+    "anchor": 0,
+    "hypothesis": 2,
+    "class": "person",
+    "box": [150, 100, 250, 300],
+    "logit": 0.15,
+    "host": null
+   }
+  }
+ },
+ {
+  "scene": "15-crowd",
+  "shows": "Five persons and nine boxes, drawn at random. They form one component with fourteen valid targets, and the greedy one is not the nearest.",
+  "objects": {
+   "A": {"class": "person", "box": [40, 107, 145, 302]},
+   "B": {"class": "person", "box": [82, 96, 170, 312]},
+   "C": {"class": "person", "box": [109, 93, 210, 288]},
+   "D": {"class": "person", "box": [128, 95, 224, 290]},
+   "E": {"class": "person", "box": [155, 117, 249, 303]}
+  },
+  "hypotheses": {
+   "a": {
+    "anchor": 0,
+    "hypothesis": 1,
+    "class": "person",
+    "box": [73, 102, 170, 320],
+    "logit": -0.45,
+    "host": null
+   },
+   "b": {
+    "anchor": 1,
+    "hypothesis": 1,
+    "class": "person",
+    "box": [68, 106, 155, 315],
+    "logit": -0.16,
+    "host": null
+   },
+   "c": {
+    "anchor": 2,
+    "hypothesis": 1,
+    "class": "person",
+    "box": [113, 97, 216, 282],
+    "logit": -0.93,
+    "host": {"object": "C", "target": 0.863}
+   },
+   "d": {
+    "anchor": 3,
+    "hypothesis": 1,
+    "class": "person",
+    "box": [103, 86, 197, 298],
+    "logit": -0.28,
+    "host": null
+   },
+   "e": {
+    "anchor": 4,
+    "hypothesis": 1,
+    "class": "person",
+    "box": [63, 92, 167, 317],
+    "logit": 0.28,
+    "host": null
+   },
+   "f": {
+    "anchor": 5,
+    "hypothesis": 1,
+    "class": "person",
+    "box": [31, 108, 149, 291],
+    "logit": -1.01,
+    "host": {"object": "A", "target": 0.841}
+   },
+   "g": {
+    "anchor": 6,
+    "hypothesis": 1,
+    "class": "person",
+    "box": [79, 87, 167, 309],
+    "logit": 1.86,
+    "host": {"object": "B", "target": 0.886}
+   },
+   "h": {
+    "anchor": 7,
+    "hypothesis": 1,
+    "class": "person",
+    "box": [136, 103, 217, 296],
+    "logit": -0.66,
+    "host": {"object": "D", "target": 0.789}
+   },
+   "i": {
+    "anchor": 8,
+    "hypothesis": 1,
+    "class": "person",
+    "box": [117, 99, 207, 286],
+    "logit": -0.85,
+    "host": null
+   }
+  }
+ },
+ {
+  "scene": "16-crowd-with-second-boxes",
+  "shows": "Five persons and five anchors with two boxes each, drawn at random. All ten boxes are labelled together.",
+  "objects": {
+   "A": {"class": "person", "box": [40, 111, 145, 305]},
+   "B": {"class": "person", "box": [60, 108, 165, 300]},
+   "C": {"class": "person", "box": [82, 111, 165, 282]},
+   "D": {"class": "person", "box": [113, 108, 195, 311]},
+   "E": {"class": "person", "box": [137, 104, 225, 278]}
+  },
+  "hypotheses": {
+   "a": {
+    "anchor": 0,
+    "hypothesis": 1,
+    "class": "person",
+    "box": [78, 104, 163, 282],
+    "logit": 1.58,
+    "host": {"object": "C", "target": 0.895}
+   },
+   "b": {
+    "anchor": 1,
+    "hypothesis": 1,
+    "class": "person",
+    "box": [137, 105, 231, 278],
+    "logit": -0.42,
+    "host": {"object": "E", "target": 0.931}
+   },
+   "c": {
+    "anchor": 2,
+    "hypothesis": 1,
+    "class": "person",
+    "box": [72, 102, 172, 282],
+    "logit": -1.22,
+    "host": null
+   },
+   "d": {
+    "anchor": 3,
+    "hypothesis": 1,
+    "class": "person",
+    "box": [102, 111, 176, 307],
+    "logit": 2.22,
+    "host": null
+   },
+   "e": {
+    "anchor": 4,
+    "hypothesis": 1,
+    "class": "person",
+    "box": [106, 100, 204, 303],
+    "logit": 2.07,
+    "host": {"object": "D", "target": 0.778}
+   },
+   "a2": {
+    "anchor": 0,
+    "hypothesis": 2,
+    "class": "person",
+    "box": [131, 90, 223, 281],
+    "logit": -1.49,
+    "host": null
+   },
+   "b2": {
+    "anchor": 1,
+    "hypothesis": 2,
+    "class": "person",
+    "box": [123, 114, 232, 273],
+    "logit": 0.26,
+    "host": null
+   },
+   "c2": {
+    "anchor": 2,
+    "hypothesis": 2,
+    "class": "person",
+    "box": [118, 98, 216, 308],
+    "logit": -1.96,
+    "host": null
+   },
+   "d2": {
+    "anchor": 3,
+    "hypothesis": 2,
+    "class": "person",
+    "box": [146, 99, 232, 275],
+    "logit": 0.84,
+    "host": null
+   },
+   "e2": {
+    "anchor": 4,
+    "hypothesis": 2,
+    "class": "person",
+    "box": [71, 102, 154, 277],
+    "logit": -1.35,
+    "host": null
+   }
+  }
+ },
+ {
+  "scene": "17-crowd-of-two-classes",
+  "shows": "Three persons and two horses, drawn at random. Two anchors predict both classes, one of them also with its second box, and there are too few boxes for the objects they reach.",
+  "objects": {
+   "A": {"class": "person", "box": [40, 112, 136, 296]},
+   "B": {"class": "horse", "box": [76, 147, 221, 268]},
+   "C": {"class": "person", "box": [114, 106, 223, 309]},
+   "D": {"class": "person", "box": [151, 110, 234, 314]},
+   "E": {"class": "horse", "box": [170, 169, 304, 305]}
+  },
+  "hypotheses": {
+   "a": {
+    "anchor": 0,
+    "hypothesis": 1,
+    "class": "person",
+    "box": [48, 108, 141, 307],
+    "logit": -0.52,
+    "host": {"object": "A", "target": 0.81}
+   },
+   "b": {
+    "anchor": 1,
+    "hypothesis": 1,
+    "class": "horse",
+    "box": [77, 148, 222, 276],
+    "logit": 0.76,
+    "host": {"object": "B", "target": 0.918}
+   },
+   "b.person": {
+    "anchor": 1,
+    "hypothesis": 1,
+    "class": "person",
+    "box": [77, 148, 222, 276],
+    "logit": 0.96,
+    "host": null
+   },
+   "c": {
+    "anchor": 2,
+    "hypothesis": 1,
+    "class": "horse",
+    "box": [162, 177, 296, 297],
+    "logit": -0.82,
+    "host": {"object": "E", "target": 0.788}
+   },
+   "d": {
+    "anchor": 3,
+    "hypothesis": 1,
+    "class": "person",
+    "box": [57, 121, 177, 291],
+    "logit": 0.24,
+    "host": null
+   },
+   "d.horse": {
+    "anchor": 3,
+    "hypothesis": 1,
+    "class": "horse",
+    "box": [57, 121, 177, 291],
+    "logit": -1.07,
+    "host": null
+   },
+   "e": {
+    "anchor": 4,
+    "hypothesis": 1,
+    "class": "person",
+    "box": [138, 109, 222, 308],
+    "logit": 1.05,
+    "host": {"object": "C", "target": 0.755}
+   },
+   "a2": {
+    "anchor": 0,
+    "hypothesis": 2,
+    "class": "person",
+    "box": [160, 165, 305, 304],
+    "logit": 0.01,
+    "host": null
+   },
+   "b2": {
+    "anchor": 1,
+    "hypothesis": 2,
+    "class": "horse",
+    "box": [66, 149, 215, 277],
+    "logit": -0.39,
+    "host": null
+   },
+   "b2.person": {
+    "anchor": 1,
+    "hypothesis": 2,
+    "class": "person",
+    "box": [66, 149, 215, 277],
+    "logit": -2.01,
+    "host": null
+   },
+   "e2": {
+    "anchor": 4,
+    "hypothesis": 2,
+    "class": "person",
+    "box": [159, 128, 274, 303],
+    "logit": -2.02,
+    "host": null
+   }
+  }
+ }
+]

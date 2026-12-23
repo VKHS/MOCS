@@ -1,0 +1,101 @@
+{
+ "scene": "07-two-classes",
+ "ladder": {
+  "d": {"overlap": {"A": 0.666667, "B": 0.30719, "H": 0.601415}, "depth": {"A": 4}},
+  "a": {"overlap": {"A": 0.904762, "B": 0.449275, "H": 0.716091}, "depth": {"A": 9}},
+  "b": {"overlap": {"A": 0.904762, "B": 0.5625, "H": 0.716091}, "depth": {"A": 9, "B": 2}},
+  "b.horse": {"overlap": {"A": 0.904762, "B": 0.5625, "H": 0.716091}, "depth": {"H": 5}},
+  "k": {"overlap": {"A": 0.507463, "B": 0.726496, "H": 0.613333}, "depth": {"H": 3}}
+ },
+ "left_out": {},
+ "level": {
+  "d": {"released": 0.0, "assigned": 0.0, "assigned_nearest": 0.0, "greedy": 0.0, "projected": 0.2, "effective": 0.2, "strict": 0.2},
+  "a": {"released": 0.905, "assigned": 0.9, "assigned_nearest": 0.9, "greedy": 0.9, "projected": 0.0, "effective": 0.905, "strict": 0.0},
+  "b": {"released": 0.563, "assigned": 0.2, "assigned_nearest": 0.2, "greedy": 0.2, "projected": 0.9, "effective": 0.9, "strict": 0.9},
+  "b.horse": {"released": 0.0, "assigned": 0.5, "assigned_nearest": 0.5, "greedy": 0.5, "projected": 0.5, "effective": 0.0, "strict": 0.0},
+  "k": {"released": 0.0, "assigned": 0.0, "assigned_nearest": 0.0, "greedy": 0.0, "projected": 0.0, "effective": 0.0, "strict": 0.0}
+ },
+ "partner": {"d": "A", "b": "A", "b.horse": "H"},
+ "support": [["b", "0.50", "B"], ["b", "0.55", "B"]],
+ "executed": ["a", "b.horse", "b"],
+ "objective": {"greedy": 0.321, "projected": 0.998},
+ "assignment": {
+  "assigned": {"a": "A", "b": "B", "b.horse": "H"},
+  "assigned_nearest": {"a": "A", "b": "B", "b.horse": "H"}
+ },
+ "thresholds": {
+  "0.50": {"rank": 3, "matching": {"d": "A", "b": "B", "b.horse": "H"}, "free": [], "unreached": 0, "filtered": 0, "competition": 0, "official": ["d", "b", "b.horse"], "maximum": ["d", "b", "b.horse"]},
+  "0.55": {"rank": 3, "matching": {"d": "A", "b": "B", "b.horse": "H"}, "free": [], "unreached": 0, "filtered": 0, "competition": 0, "official": ["d", "b", "b.horse"], "maximum": ["d", "b", "b.horse"]},
+  "0.60": {"rank": 2, "matching": {"b": "A", "b.horse": "H"}, "free": ["B"], "unreached": 1, "filtered": 0, "competition": 0, "official": ["d", "b.horse"], "maximum": ["d", "b.horse"]},
+  "0.65": {"rank": 2, "matching": {"b": "A", "b.horse": "H"}, "free": ["B"], "unreached": 1, "filtered": 0, "competition": 0, "official": ["d", "b.horse"], "maximum": ["d", "b.horse"]},
+  "0.70": {"rank": 2, "matching": {"b": "A", "b.horse": "H"}, "free": ["B"], "unreached": 1, "filtered": 0, "competition": 0, "official": ["a", "b.horse"], "maximum": ["a", "b.horse"]},
+  "0.75": {"rank": 1, "matching": {"b": "A"}, "free": ["B", "H"], "unreached": 2, "filtered": 0, "competition": 0, "official": ["a"], "maximum": ["a"]},
+  "0.80": {"rank": 1, "matching": {"b": "A"}, "free": ["B", "H"], "unreached": 2, "filtered": 0, "competition": 0, "official": ["a"], "maximum": ["a"]},
+  "0.85": {"rank": 1, "matching": {"b": "A"}, "free": ["B", "H"], "unreached": 2, "filtered": 0, "competition": 0, "official": ["a"], "maximum": ["a"]},
+  "0.90": {"rank": 1, "matching": {"b": "A"}, "free": ["B", "H"], "unreached": 2, "filtered": 0, "competition": 0, "official": ["a"], "maximum": ["a"]},
+  "0.95": {"rank": 0, "matching": {}, "free": ["A", "B", "H"], "unreached": 3, "filtered": 0, "competition": 0, "official": [], "maximum": []}
+ },
+ "components": [
+  {
+   "hypotheses": ["d", "a", "b"],
+   "objects": ["A", "B"],
+   "valid_targets": 3,
+   "closed_by": "root",
+   "gap": 0.0,
+   "certificate": [
+    {
+     "fixed": [],
+     "proves": "bound",
+     "dual": {
+      "member": {"d": {"0.50": -4330000000}, "a": {"0.50": -4330000000}},
+      "rank": {"0.50": 220000000, "0.55": -2220000000, "0.60": 4550000000, "0.65": 4550000000, "0.70": -8440000000, "0.75": 220000000, "0.80": 220000000, "0.85": 220000000, "0.90": 220000000},
+      "object": {"A": {"0.50": 4330000000}},
+      "nested": {
+       "a": {"0.50": 4120000000, "0.55": 1470000000, "0.60": 5590000000, "0.65": 9710000000, "0.70": 840000000, "0.75": 630000000, "0.80": 420000000, "0.85": 210000000},
+       "b": {"0.60": 4330000000, "0.65": 8660000000}
+      }
+     }
+    }
+   ]
+  },
+  {
+   "hypotheses": ["b.horse", "k"],
+   "objects": ["H"],
+   "valid_targets": 1,
+   "closed_by": "one_object",
+   "gap": 0.0,
+   "certificate": [
+    {
+     "fixed": [],
+     "proves": "bound",
+     "dual": {
+      "member": {},
+      "rank": {"0.50": -220000000, "0.55": -220000000, "0.60": -430000000, "0.65": -220000000, "0.70": -220000000},
+      "object": {},
+      "nested": {}
+     }
+    }
+   ]
+  }
+ ],
+ "training": {
+  "box_loss": [["a", "A", 0.905], ["b", "A", 0.9], ["d", "A", 0.2]],
+  "hinge": [["b", "0.50", "B"], ["b", "0.55", "B"]]
+ },
+ "second_boxes": {
+  "destination": {"0": "A", "1": "B", "2": "A", "3": "H"},
+  "partner": {"a": "A", "b": "B", "b.horse": "H"},
+  "thresholds": {
+   "0.50": {"matching": {"a": "A", "b": "B", "b.horse": "H"}, "free": []},
+   "0.55": {"matching": {"a": "A", "b": "B", "b.horse": "H"}, "free": []},
+   "0.60": {"matching": {"a": "A", "b.horse": "H"}, "free": ["B"]},
+   "0.65": {"matching": {"a": "A", "b.horse": "H"}, "free": ["B"]},
+   "0.70": {"matching": {"a": "A", "b.horse": "H"}, "free": ["B"]},
+   "0.75": {"matching": {"a": "A"}, "free": ["B", "H"]},
+   "0.80": {"matching": {"a": "A"}, "free": ["B", "H"]},
+   "0.85": {"matching": {"a": "A"}, "free": ["B", "H"]},
+   "0.90": {"matching": {"a": "A"}, "free": ["B", "H"]},
+   "0.95": {"matching": {}, "free": ["A", "B", "H"]}
+  }
+ }
+}

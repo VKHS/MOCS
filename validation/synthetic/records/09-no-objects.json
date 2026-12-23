@@ -1,0 +1,44 @@
+{
+ "scene": "09-no-objects",
+ "ladder": {"a": {"overlap": {}, "depth": {}}, "b": {"overlap": {}, "depth": {}}},
+ "left_out": {},
+ "level": {
+  "a": {"released": 0.0, "assigned": 0.0, "assigned_nearest": 0.0, "greedy": 0.0, "projected": 0.0, "effective": 0.0, "strict": 0.0},
+  "b": {"released": 0.0, "assigned": 0.0, "assigned_nearest": 0.0, "greedy": 0.0, "projected": 0.0, "effective": 0.0, "strict": 0.0}
+ },
+ "partner": {},
+ "support": [],
+ "executed": [],
+ "objective": {"greedy": 0.0, "projected": 0.0},
+ "assignment": {"assigned": {}, "assigned_nearest": {}},
+ "thresholds": {
+  "0.50": {"rank": 0, "matching": {}, "free": [], "unreached": 0, "filtered": 0, "competition": 0, "official": [], "maximum": []},
+  "0.55": {"rank": 0, "matching": {}, "free": [], "unreached": 0, "filtered": 0, "competition": 0, "official": [], "maximum": []},
+  "0.60": {"rank": 0, "matching": {}, "free": [], "unreached": 0, "filtered": 0, "competition": 0, "official": [], "maximum": []},
+  "0.65": {"rank": 0, "matching": {}, "free": [], "unreached": 0, "filtered": 0, "competition": 0, "official": [], "maximum": []},
+  "0.70": {"rank": 0, "matching": {}, "free": [], "unreached": 0, "filtered": 0, "competition": 0, "official": [], "maximum": []},
+  "0.75": {"rank": 0, "matching": {}, "free": [], "unreached": 0, "filtered": 0, "competition": 0, "official": [], "maximum": []},
+  "0.80": {"rank": 0, "matching": {}, "free": [], "unreached": 0, "filtered": 0, "competition": 0, "official": [], "maximum": []},
+  "0.85": {"rank": 0, "matching": {}, "free": [], "unreached": 0, "filtered": 0, "competition": 0, "official": [], "maximum": []},
+  "0.90": {"rank": 0, "matching": {}, "free": [], "unreached": 0, "filtered": 0, "competition": 0, "official": [], "maximum": []},
+  "0.95": {"rank": 0, "matching": {}, "free": [], "unreached": 0, "filtered": 0, "competition": 0, "official": [], "maximum": []}
+ },
+ "components": [],
+ "training": {"box_loss": [], "hinge": []},
+ "second_boxes": {
+  "destination": {},
+  "partner": {},
+  "thresholds": {
+   "0.50": {"matching": {}, "free": []},
+   "0.55": {"matching": {}, "free": []},
+   "0.60": {"matching": {}, "free": []},
+   "0.65": {"matching": {}, "free": []},
+   "0.70": {"matching": {}, "free": []},
+   "0.75": {"matching": {}, "free": []},
+   "0.80": {"matching": {}, "free": []},
+   "0.85": {"matching": {}, "free": []},
+   "0.90": {"matching": {}, "free": []},
+   "0.95": {"matching": {}, "free": []}
+  }
+ }
+}

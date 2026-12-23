@@ -1,0 +1,70 @@
+{
+ "scene": "03-two-people",
+ "ladder": {
+  "p": {"overlap": {"A": 0.96, "B": 0.606557}, "depth": {"A": 10, "B": 3}},
+  "q": {"overlap": {"A": 0.651376, "B": 0.333333}, "depth": {"A": 4}}
+ },
+ "left_out": {},
+ "level": {
+  "p": {"released": 0.96, "assigned": 1.0, "assigned_nearest": 1.0, "greedy": 1.0, "projected": 1.0, "effective": 1.0, "strict": 1.0},
+  "q": {"released": 0.0, "assigned": 0.0, "assigned_nearest": 0.0, "greedy": 0.3, "projected": 0.3, "effective": 0.3, "strict": 0.3}
+ },
+ "partner": {"p": "A", "q": "A"},
+ "support": [["p", "0.50", "B"], ["p", "0.55", "B"], ["p", "0.60", "B"]],
+ "executed": ["p", "q"],
+ "objective": {"greedy": 2.243, "projected": 2.243},
+ "assignment": {"assigned": {"p": "A"}, "assigned_nearest": {"p": "A"}},
+ "thresholds": {
+  "0.50": {"rank": 2, "matching": {"p": "B", "q": "A"}, "free": [], "unreached": 0, "filtered": 0, "competition": 0, "official": ["p"], "maximum": ["p", "q"]},
+  "0.55": {"rank": 2, "matching": {"p": "B", "q": "A"}, "free": [], "unreached": 0, "filtered": 0, "competition": 0, "official": ["p"], "maximum": ["p", "q"]},
+  "0.60": {"rank": 2, "matching": {"p": "B", "q": "A"}, "free": [], "unreached": 0, "filtered": 0, "competition": 0, "official": ["p"], "maximum": ["p", "q"]},
+  "0.65": {"rank": 1, "matching": {"p": "A"}, "free": ["B"], "unreached": 1, "filtered": 0, "competition": 0, "official": ["p"], "maximum": ["p"]},
+  "0.70": {"rank": 1, "matching": {"p": "A"}, "free": ["B"], "unreached": 1, "filtered": 0, "competition": 0, "official": ["p"], "maximum": ["p"]},
+  "0.75": {"rank": 1, "matching": {"p": "A"}, "free": ["B"], "unreached": 1, "filtered": 0, "competition": 0, "official": ["p"], "maximum": ["p"]},
+  "0.80": {"rank": 1, "matching": {"p": "A"}, "free": ["B"], "unreached": 1, "filtered": 0, "competition": 0, "official": ["p"], "maximum": ["p"]},
+  "0.85": {"rank": 1, "matching": {"p": "A"}, "free": ["B"], "unreached": 1, "filtered": 0, "competition": 0, "official": ["p"], "maximum": ["p"]},
+  "0.90": {"rank": 1, "matching": {"p": "A"}, "free": ["B"], "unreached": 1, "filtered": 0, "competition": 0, "official": ["p"], "maximum": ["p"]},
+  "0.95": {"rank": 1, "matching": {"p": "A"}, "free": ["B"], "unreached": 1, "filtered": 0, "competition": 0, "official": ["p"], "maximum": ["p"]}
+ },
+ "components": [
+  {
+   "hypotheses": ["p", "q"],
+   "objects": ["A", "B"],
+   "valid_targets": 1,
+   "closed_by": "nested",
+   "gap": 0.0,
+   "certificate": [
+    {
+     "fixed": [],
+     "proves": "bound",
+     "dual": {
+      "member": {},
+      "rank": {"0.50": 110000000, "0.55": 110000000, "0.60": 110000000, "0.65": 110000000},
+      "object": {},
+      "nested": {}
+     }
+    }
+   ]
+  }
+ ],
+ "training": {
+  "box_loss": [["p", "A", 1.0], ["q", "A", 0.3]],
+  "hinge": [["p", "0.50", "B"], ["p", "0.55", "B"], ["p", "0.60", "B"]]
+ },
+ "second_boxes": {
+  "destination": {"0": "B", "1": "B"},
+  "partner": {"p": "A", "q": "A"},
+  "thresholds": {
+   "0.50": {"matching": {"p": "B", "q": "A"}, "free": []},
+   "0.55": {"matching": {"p": "B", "q": "A"}, "free": []},
+   "0.60": {"matching": {"p": "B", "q": "A"}, "free": []},
+   "0.65": {"matching": {"p": "A"}, "free": ["B"]},
+   "0.70": {"matching": {"p": "A"}, "free": ["B"]},
+   "0.75": {"matching": {"p": "A"}, "free": ["B"]},
+   "0.80": {"matching": {"p": "A"}, "free": ["B"]},
+   "0.85": {"matching": {"p": "A"}, "free": ["B"]},
+   "0.90": {"matching": {"p": "A"}, "free": ["B"]},
+   "0.95": {"matching": {"p": "A"}, "free": ["B"]}
+  }
+ }
+}
