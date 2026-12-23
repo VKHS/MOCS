@@ -168,7 +168,21 @@ def test_keypoint_similarity_is_the_evaluators(rng):
     expected[:, 2] = 0
     assert np.allclose(kernel.matrix(b, a).numpy(), expected, atol=1e-5)
     g = torch.tensor([0, 1, 0, 1, 0, 1])
-    assert torch.allclose(kernel.paired(b, a, g), kernel.matrix(b, a)[a, g], atol=1e-6)
+    assert torch.allclose(kernel.paired(b, a, g).double(), kernel.matrix(b, a)[a, g], atol=1e-6)
+
+
+def test_an_overlap_on_a_threshold_is_feasible_there():
+    """Overlaps of exactly 0.50, 0.55, ..., 0.95 reach 1, 2, ..., 10 thresholds, for boxes and for masks."""
+    b, a = torch.zeros(10, dtype=torch.long), torch.arange(10)
+    objects = torch.tensor([[[60.0 * n, 0, 60 * n + 40, 80] for n in range(10)]])
+    boxes = torch.tensor([[[60.0 * n, 0, 60 * n + 20 + 2 * n, 80] for n in range(10)]])
+    assert AP.depth(BoxSimilarity(boxes, objects).matrix(b, a).numpy()).diagonal().tolist() == list(range(1, 11))
+    truth, prototypes = torch.zeros(1, 1, 2, 20), torch.zeros(1, 10, 2, 20)
+    truth[0, 0, 0] = 1.0  # an object of 20 pixels and masks of 10 to 19 of them
+    for n in range(10):
+        prototypes[0, n, 0, : 10 + n] = 1.0
+    kernel = MaskSimilarity(torch.eye(10)[None], prototypes, torch.tensor([[[0.0, 0, 20, 2]] * 10]), torch.ones(1), truth)
+    assert AP.depth(kernel.matrix(b, a).numpy())[:, 0].tolist() == list(range(1, 11))
 
 
 def test_mask_similarity_uses_hard_masks_for_feasibility():

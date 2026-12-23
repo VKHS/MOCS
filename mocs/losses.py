@@ -167,7 +167,7 @@ def paired_iou(a: Tensor, b: Tensor, eps: float = 1e-9) -> Tensor:
     overlap = corner.clamp(min=0).prod(-1)
     area_a = (a[..., 2:] - a[..., :2]).clamp(min=0).prod(-1)
     area_b = (b[..., 2:] - b[..., :2]).clamp(min=0).prod(-1)
-    return overlap / (area_a + area_b - overlap + eps)
+    return overlap / (area_a + area_b - overlap).clamp(min=eps)
 
 
 def support_hinge(similarity: Tensor, threshold: Tensor, weight: Tensor, margin: float = 0.02) -> Tensor:

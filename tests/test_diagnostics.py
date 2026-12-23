@@ -1,5 +1,7 @@
 """Census, wedge share, accounting, headroom, deficit and edits on cases that can be checked directly."""
 
+from fractions import Fraction
+
 import numpy as np
 import pytest
 from conftest import AP
@@ -9,7 +11,7 @@ from mocs.core.graph import LadderGraph
 from mocs.core.second import gate_objects, reference_chain
 from mocs.data.lists import COCO_SIGMAS, oks_matrix
 from mocs.diagnostics.accounting import account
-from mocs.diagnostics.census import box_iou, oks_sharing_bounds, shareable_mass, sharing_depth
+from mocs.diagnostics.census import box_iou, exact_iou, oks_sharing_bounds, shareable_mass, sharing_depth
 from mocs.diagnostics.deficit import candidate_deficit, projection_statistics
 from mocs.diagnostics.edits import best_configuration, per_threshold_bound
 from mocs.diagnostics.headroom import headroom
@@ -27,6 +29,16 @@ def crowd_lists(rng, count=12, n=6):
 
 
 # -- census ------------------------------------------------------------------------------------------------------------
+def test_exact_overlap_is_rational_for_whole_numbers():
+    """24 of 40 pixels are exactly 3/5, so the pair is feasible at 0.60; a float corner is refused, not rounded."""
+    assert exact_iou([0, 0, 24, 1], [0, 0, 40, 1]) == Fraction(3, 5)
+    assert AP.depth(np.array([[exact_iou([0, 0, 20 + 2 * n, 1], [0, 0, 40, 1]) for n in range(10)]])).tolist() == [
+        [*range(1, 11)]
+    ]
+    with pytest.raises(TypeError):
+        exact_iou([0.0, 0, 24, 1], [0, 0, 40, 1])
+
+
 def test_sharing_depth_brackets_a_dense_search(rng):
     corner = rng.uniform(0, 1, (40, 2))
     a = np.concatenate([corner, corner + rng.uniform(0.3, 1, (40, 2))], 1)

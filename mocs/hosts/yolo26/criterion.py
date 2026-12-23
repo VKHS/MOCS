@@ -70,7 +70,10 @@ class MOCSLoss:
         labels, objects, valid = self.assigner.objects
         views = [preds] + ([second_view(preds)] if self.mocs.has_second and "second_scores" in preds else [])
         scores = [view["scores"].permute(0, 2, 1) for view in views]
-        distances = [view["boxes"].permute(0, 2, 1).contiguous() for view in views]
+        # Under mixed precision the network returns 16-bit numbers, and decoding in 16 bits would round a coordinate beyond
+        # 512 pixels to half a pixel. The ladder has steps of 0.05, so boxes are decoded in single precision.
+        distances = [view["boxes"].permute(0, 2, 1).contiguous().float() for view in views]
+        anchors, strides = anchors.float(), strides.float()
         grid_boxes = [self.bbox_decode(anchors, d) for d in distances]
         kernels = [self.mocs_similarity(v, g * strides, anchors, strides) for v, g in zip(views, grid_boxes)]
 
@@ -85,7 +88,7 @@ class MOCSLoss:
         if self.mocs.teacher:
             goals = self._distill(goals, targets, batch["img"], [g.detach() * strides for g in grid_boxes], scores)
 
-        size = torch.tensor(preds["feats"][0].shape[2:], device=self.device, dtype=distances[0].dtype) * self.stride[0]
+        size = torch.tensor(preds["feats"][0].shape[2:], device=self.device, dtype=torch.float32) * self.stride[0]
         normalizer = targets.mass.sum().clamp(min=1.0)
         new = torch.zeros_like(loss)
         new[1] = (self._classification(scores, goals) + self._sorting(scores, targets)) * self.hyp.cls
@@ -228,11 +231,11 @@ class MOCSPoseLoss(MOCSLoss, PoseLoss26):
     """Keypoints: feasibility by OKS, partners for the released keypoint losses."""
 
     def _keypoints(self, preds: dict[str, Tensor], anchors: Tensor) -> Tensor:
-        """Decoded keypoints on the feature grid, with their scales when the head predicts them."""
+        """Decoded keypoints on the feature grid in single precision, with their scales when the head predicts them."""
         shape = (preds["kpts"].shape[0], -1, *self.kpt_shape)
-        keypoints = preds["kpts"].permute(0, 2, 1).contiguous().view(shape)
+        keypoints = preds["kpts"].permute(0, 2, 1).contiguous().view(shape).float()
         if self.rle_loss is not None and preds.get("kpts_sigma") is not None:
-            sigma = preds["kpts_sigma"].permute(0, 2, 1).contiguous().view(shape[0], -1, self.kpt_shape[0], 2)
+            sigma = preds["kpts_sigma"].permute(0, 2, 1).contiguous().view(shape[0], -1, self.kpt_shape[0], 2).float()
             keypoints = torch.cat([keypoints, sigma], -1)
         return self.kpts_decode(anchors, keypoints)
 

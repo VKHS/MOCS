@@ -102,6 +102,42 @@ def test_one_step(task, second):
         assert any("mocs_box" in n for n in moved) and any("mocs_cls" in n for n in moved)
 
 
+def rounded(value, dtype):
+    """Predictions as a network returns them under mixed precision."""
+    if isinstance(value, dict):
+        return {k: rounded(v, dtype) for k, v in value.items()}
+    if isinstance(value, (list, tuple)):
+        return type(value)(rounded(v, dtype) for v in value)
+    return value.to(dtype) if torch.is_tensor(value) and value.is_floating_point() else value
+
+
+@pytest.mark.parametrize("dtype", [torch.float16, torch.bfloat16], ids=["float16", "bfloat16"])
+@pytest.mark.parametrize("task", list(TASKS))
+def test_mixed_precision_changes_no_similarity(task, dtype):
+    """With 16-bit predictions under autocast, the criterion sees the similarities of single precision, and trains."""
+    model = install(build(task), MOCSConfig(second="free", workers=2)).train()
+    data = batch(task, model)
+    loss = model.criterion.one2one
+    inner, seen = loss.mocs_similarity, []
+    loss.mocs_similarity = lambda *args: seen.append(inner(*args)) or seen[-1]
+    predictions = rounded(model(data["img"]), dtype)
+    b, a = (v.flatten() for v in torch.meshgrid(torch.arange(2), torch.arange(0, 525, 3), indexing="ij"))
+    matrices, values = [], []
+    for mixed in (False, True):
+        given = predictions if mixed else rounded(predictions, torch.float32)
+        with torch.autocast("cpu", dtype=dtype, enabled=mixed):
+            total, _ = model.criterion(given, data)
+            matrices += [kernel.matrix(b, a) for kernel in seen]
+            values += [kernel.paired(b, a, b * 0) for kernel in seen]
+        assert torch.isfinite(total).all() and model.criterion.stats["carriers"] > 0
+        seen.clear()
+    single, mixed = (torch.stack(m) for m in (matrices[:2], matrices[2:]))
+    assert single.dtype == torch.float64 and single.max() > 0.5 and torch.equal(single, mixed)
+    assert torch.equal(torch.stack(values[:2]), torch.stack(values[2:]))
+    total.sum().backward()
+    assert all(torch.isfinite(p.grad).all() for n, p in model.named_parameters() if ".mocs_" in n and p.grad is not None)
+
+
 def test_released_loss_is_untouched_under_the_control():
     """``target: control`` with a detached one-to-one branch is the released model, term by term."""
     data = batch("detect")

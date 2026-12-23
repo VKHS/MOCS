@@ -71,7 +71,8 @@ Every function has a Python counterpart that serves as the reference. The tests 
 | Quantity | Representation |
 |---|---|
 | thresholds and weights | `fractions.Fraction` |
-| comparison with thresholds | exact for rational similarities, double precision for network outputs |
+| comparison with thresholds | exact for rational similarities. For network outputs the similarity is computed in double precision, so that a pair exactly on a threshold is feasible there |
+| boxes and keypoints in training | decoded in single precision, also under mixed precision |
 | logits in the program | integers on a grid of $`10^{-9}`$ |
 | dual vectors | integers on the same grid times the common denominator of the weights |
 | bounds and objective values | 64-bit integers when a priori limits allow it, Python integers otherwise |
@@ -79,6 +80,8 @@ Every function has a Python counterpart that serves as the reference. The tests 
 | census witnesses | `Fraction`; exclusions by outward-rounded intervals |
 
 A bound within $`10^{-9}`$ nats of the incumbent closes a node (`gap_tolerance`).
+
+**Mixed precision.** Under autocast the network returns 16-bit numbers, and the released loss decodes its boxes in them: beyond 512 pixels a coordinate is then rounded to half a pixel. A ladder with steps of 0.05 is finer than that. With the released YOLO26-n on COCO128 at 640 pixels, a 16-bit decode changes the depth of 4.1% of the pairs, 6.7% for objects below 64 pixels, and gives the best placed box of 2.0% of the objects to another anchor. So the criterion decodes in single precision, and it counts mask pixels outside autocast. `tests/test_yolo26.py` runs all three tasks with 16-bit predictions and finds the similarities of single precision.
 
 ## Cost
 

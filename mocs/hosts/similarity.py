@@ -3,11 +3,15 @@
 Each kernel answers two questions about physical hypotheses ``(image b, anchor a)``: the detached similarity to every
 object of the image, which feeds the feasibility graph and the gate, and the differentiable similarity to one given
 object, which feeds the support hinge. The evaluator's own similarity is used for each task: box IoU, object keypoint
-similarity, and mask IoU at prototype resolution.
+similarity, and mask IoU at prototype resolution. The detached values are computed in double precision like the
+evaluator's, so a pair whose overlap lies exactly on a threshold is feasible there. Mixed precision does not enter:
+a matrix product under autocast would count the pixels of two masks in 16 bits.
 """
 
 from __future__ import annotations
 
+from contextlib import nullcontext
+from functools import wraps
 from typing import Protocol
 
 import torch
@@ -26,6 +30,11 @@ class Similarity(Protocol):
         """Differentiable similarity ``(P,)`` of hypotheses ``(b, a)`` to objects ``g`` of their image."""
 
 
+def precise(values: Tensor) -> Tensor:
+    """Double precision. Apple's GPU backend has none and stays in single precision."""
+    return values if values.device.type == "mps" else values.double()
+
+
 class BoxSimilarity:
     """Box IoU. Boxes are ``(B, A, 4)`` and objects ``(B, G, 4)``, both ``x1 y1 x2 y2`` in pixels."""
 
@@ -33,7 +42,7 @@ class BoxSimilarity:
         self.boxes, self.objects = boxes.float(), objects.float()
 
     def matrix(self, b: Tensor, a: Tensor) -> Tensor:
-        return paired_iou(self.boxes.detach()[b, a][:, None], self.objects[b])
+        return paired_iou(precise(self.boxes.detach()[b, a][:, None]), precise(self.objects[b]))
 
     def paired(self, b: Tensor, a: Tensor, g: Tensor) -> Tensor:
         return paired_iou(self.boxes[b, a], self.objects[b, g])
@@ -61,13 +70,25 @@ class KeypointSimilarity:
 
     def matrix(self, b: Tensor, a: Tensor) -> Tensor:
         parts = [
-            self._oks(self.keypoints.detach()[bb, aa][:, None], self.objects[bb], self.area[bb])
+            self._oks(precise(self.keypoints.detach()[bb, aa][:, None]), precise(self.objects[bb]), precise(self.area[bb]))
             for bb, aa in zip(b.split(self.block), a.split(self.block))
         ]
-        return torch.cat(parts) if parts else self.keypoints.new_zeros(0, self.objects.shape[1])
+        return torch.cat(parts) if parts else precise(self.keypoints.new_zeros(0, self.objects.shape[1]))
 
     def paired(self, b: Tensor, a: Tensor, g: Tensor) -> Tensor:
         return self._oks(self.keypoints[b, a], self.objects[b, g], self.area[b, g])
+
+
+def without_autocast(method):
+    """Run a method of a kernel in the precision of its own tensors, whatever autocast surrounds the loss."""
+
+    @wraps(method)
+    def run(self, *args: Tensor) -> Tensor:
+        device = self.objects.device.type
+        with torch.autocast(device, enabled=False) if device in ("cuda", "cpu") else nullcontext():
+            return method(self, *args)
+
+    return run
 
 
 class MaskSimilarity:
@@ -93,17 +114,19 @@ class MaskSimilarity:
         x1, y1, x2, y2 = (v[:, None, None] for v in boxes.unbind(-1))
         return ((x >= x1) & (x < x2) & (y >= y1) & (y < y2)).flatten(1)
 
+    @without_autocast
     def matrix(self, b: Tensor, a: Tensor) -> Tensor:
-        out = self.area.new_zeros(b.numel(), self.objects.shape[1])
+        out = precise(self.area.new_zeros(b.numel(), self.objects.shape[1]))
         for image in torch.unique(b).tolist():
             for rows in torch.nonzero(b == image).flatten().split(1024):
                 logits = self.coefficients.detach()[image, a[rows]] @ self.prototypes[image].detach().flatten(1)
                 hard = ((logits > 0) & self._inside(self.boxes.detach()[image, a[rows]] * self.scale[image])).float()
-                overlap = hard @ self.objects[image].T
+                overlap = precise(hard @ self.objects[image].T)  # whole numbers of pixels
                 union = hard.sum(1, keepdim=True) + self.area[image][None, :] - overlap
                 out[rows] = overlap / union.clamp(min=1.0)
         return out
 
+    @without_autocast
     def paired(self, b: Tensor, a: Tensor, g: Tensor) -> Tensor:
         out = self.coefficients.new_zeros(b.numel())
         for image in torch.unique(b).tolist():

@@ -31,13 +31,13 @@ def box_iou(a: np.ndarray, b: np.ndarray) -> np.ndarray:
     return np.divide(overlap, union, out=np.zeros_like(overlap), where=union > 0)
 
 
-def exact_iou(a: list[Fraction], b: list[Fraction]) -> Fraction:
-    """IoU of two boxes in rational arithmetic."""
+def exact_iou(a: list[Fraction | int], b: list[Fraction | int]) -> Fraction:
+    """IoU of two boxes in rational arithmetic; corners are fractions or whole numbers."""
     w = min(a[2], b[2]) - max(a[0], b[0])
     h = min(a[3], b[3]) - max(a[1], b[1])
     overlap = w * h if w > 0 and h > 0 else Fraction(0)
     union = (a[2] - a[0]) * (a[3] - a[1]) + (b[2] - b[0]) * (b[3] - b[1]) - overlap
-    return overlap / union if union > 0 else Fraction(0)
+    return Fraction(overlap, union) if union > 0 else Fraction(0)
 
 
 def iou_upper_bound(low: np.ndarray, high: np.ndarray, target: np.ndarray) -> np.ndarray:
