@@ -1,0 +1,207 @@
+{
+ "note": "Computed by scripts/synthetic_crowds.py on scenes of mocs.scenes.random_scene; not a detector's lists.",
+ "edits": [
+  {
+   "objects": 4,
+   "scenes": 150,
+   "deficit": 1.7693333333333328,
+   "geometric": 1.7693333333333332,
+   "competition": 0.0,
+   "move": 1.4826666666666666,
+   "move_bound": 1.4826666666666666,
+   "place": 1.2533333333333323,
+   "place_bound": 1.2533333333333323,
+   "free": 1.083333333333333,
+   "greedy": 1.2166666666666655,
+   "unassigned": 1.083333333333333,
+   "nearest": 1.083333333333333,
+   "neighbourhood": 1.083333333333333,
+   "lone_gain": 1.136666666666666,
+   "bound_attained": 300,
+   "free_differs_from_nearest": 2
+  },
+  {
+   "objects": 6,
+   "scenes": 150,
+   "deficit": 2.6526666666666654,
+   "geometric": 2.644666666666665,
+   "competition": 0.008000000000000002,
+   "move": 2.285999999999999,
+   "move_bound": 2.285999999999999,
+   "place": 1.9226666666666676,
+   "place_bound": 1.9226666666666676,
+   "free": 1.643333333333334,
+   "greedy": 1.8760000000000006,
+   "unassigned": 1.643333333333334,
+   "nearest": 1.643333333333334,
+   "neighbourhood": 1.643333333333334,
+   "lone_gain": 1.7513333333333336,
+   "bound_attained": 300,
+   "free_differs_from_nearest": 0
+  },
+  {
+   "objects": 8,
+   "scenes": 150,
+   "deficit": 3.4826666666666672,
+   "geometric": 3.466666666666667,
+   "competition": 0.016000000000000004,
+   "move": 2.936,
+   "move_bound": 2.936,
+   "place": 2.5806666666666658,
+   "place_bound": 2.5806666666666658,
+   "free": 2.2673333333333336,
+   "greedy": 2.505333333333333,
+   "unassigned": 2.2673333333333336,
+   "nearest": 2.264666666666667,
+   "neighbourhood": 2.2673333333333336,
+   "lone_gain": 2.3573333333333344,
+   "bound_attained": 300,
+   "free_differs_from_nearest": 1
+  },
+  {
+   "objects": 10,
+   "scenes": 150,
+   "deficit": 4.420666666666666,
+   "geometric": 4.410666666666667,
+   "competition": 0.010000000000000002,
+   "move": 3.694666666666666,
+   "move_bound": 3.694666666666666,
+   "place": 3.196,
+   "place_bound": 3.196,
+   "free": 2.7293333333333325,
+   "greedy": 3.0973333333333346,
+   "unassigned": 2.7293333333333325,
+   "nearest": 2.7293333333333325,
+   "neighbourhood": 2.7293333333333325,
+   "lone_gain": 2.922000000000001,
+   "bound_attained": 300,
+   "free_differs_from_nearest": 1
+  },
+  {
+   "objects": 12,
+   "scenes": 150,
+   "deficit": 5.379333333333334,
+   "geometric": 5.353333333333335,
+   "competition": 0.02600000000000001,
+   "move": 4.579333333333334,
+   "move_bound": 4.579333333333334,
+   "place": 3.9146666666666645,
+   "place_bound": 3.9146666666666645,
+   "free": 3.4033333333333338,
+   "greedy": 3.7913333333333328,
+   "unassigned": 3.4033333333333338,
+   "nearest": 3.4033333333333338,
+   "neighbourhood": 3.4033333333333338,
+   "lone_gain": 3.5873333333333335,
+   "bound_attained": 300,
+   "free_differs_from_nearest": 2
+  }
+ ],
+ "times": [
+  {
+   "objects": 5,
+   "hypotheses": 100,
+   "images": 20,
+   "edges": 170,
+   "kernel_ms": 0.11081950015068287,
+   "target_ms": 6.162567499814031,
+   "target_ms_max": 10.717815999669256,
+   "closed_by": {
+    "root": 18,
+    "nested": 1,
+    "forced": 4,
+    "one_object": 6,
+    "one_run": 6
+   },
+   "largest_gap": 0.0,
+   "changed_percent": 0.0
+  },
+  {
+   "objects": 10,
+   "hypotheses": 300,
+   "images": 20,
+   "edges": 634,
+   "kernel_ms": 0.2190135001001181,
+   "target_ms": 17.10865300037767,
+   "target_ms_max": 24.17974099989806,
+   "closed_by": {
+    "root": 34,
+    "one_object": 14,
+    "forced": 1,
+    "one_run": 8
+   },
+   "largest_gap": 0.0,
+   "changed_percent": 0.0
+  },
+  {
+   "objects": 20,
+   "hypotheses": 600,
+   "images": 20,
+   "edges": 1565,
+   "kernel_ms": 0.3892134996021923,
+   "target_ms": 33.91118399986226,
+   "target_ms_max": 43.91919800036703,
+   "closed_by": {
+    "root": 48,
+    "one_object": 15,
+    "one_run": 19
+   },
+   "largest_gap": 0.0,
+   "changed_percent": 0.0
+  },
+  {
+   "objects": 40,
+   "hypotheses": 1000,
+   "images": 20,
+   "edges": 2724,
+   "kernel_ms": 0.5805794999105274,
+   "target_ms": 66.75158149982963,
+   "target_ms_max": 119.34319400006643,
+   "closed_by": {
+    "one_run": 18,
+    "root": 99,
+    "one_object": 30,
+    "forced": 4,
+    "nested": 2
+   },
+   "largest_gap": 0.0,
+   "changed_percent": 0.0
+  },
+  {
+   "objects": 80,
+   "hypotheses": 1000,
+   "images": 20,
+   "edges": 2747,
+   "kernel_ms": 0.5957495004622615,
+   "target_ms": 95.5133184997976,
+   "target_ms_max": 115.82720000023983,
+   "closed_by": {
+    "root": 218,
+    "one_object": 70,
+    "forced": 13,
+    "one_run": 42,
+    "nested": 9
+   },
+   "largest_gap": 0.0,
+   "changed_percent": 0.375
+  },
+  {
+   "objects": 150,
+   "hypotheses": 1000,
+   "images": 20,
+   "edges": 2627,
+   "kernel_ms": 0.6940795005903055,
+   "target_ms": 140.2185794995603,
+   "target_ms_max": 170.1353039998139,
+   "closed_by": {
+    "root": 382,
+    "nested": 25,
+    "one_object": 180,
+    "one_run": 52,
+    "forced": 62
+   },
+   "largest_gap": 0.0,
+   "changed_percent": 0.2334111370456819
+  }
+ ]
+}

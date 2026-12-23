@@ -1,0 +1,1045 @@
+[
+ {
+  "statement": "Figure 1(a)-(d): one score, a ladder of matchings",
+  "quantity": "IoU(p, A)",
+  "expected": "0.960",
+  "computed": "0.960",
+  "passed": true
+ },
+ {
+  "statement": "Figure 1(a)-(d): one score, a ladder of matchings",
+  "quantity": "IoU(p, B)",
+  "expected": "0.607",
+  "computed": "0.607",
+  "passed": true
+ },
+ {
+  "statement": "Figure 1(a)-(d): one score, a ladder of matchings",
+  "quantity": "IoU(q, A)",
+  "expected": "0.651",
+  "computed": "0.651",
+  "passed": true
+ },
+ {
+  "statement": "Figure 1(a)-(d): one score, a ladder of matchings",
+  "quantity": "IoU(q, B)",
+  "expected": "0.333",
+  "computed": "0.333",
+  "passed": true
+ },
+ {
+  "statement": "Figure 1(a)-(d): one score, a ladder of matchings",
+  "quantity": "ranks r_u",
+  "expected": "[2, 2, 2, 1, 1, 1, 1, 1, 1, 1]",
+  "computed": "[2, 2, 2, 1, 1, 1, 1, 1, 1, 1]",
+  "passed": true
+ },
+ {
+  "statement": "Figure 1(a)-(d): one score, a ladder of matchings",
+  "quantity": "executed gains of p, q",
+  "expected": "(1, 0.3)",
+  "computed": "(1, 0.3)",
+  "passed": true
+ },
+ {
+  "statement": "Figure 1(a)-(d): one score, a ladder of matchings",
+  "quantity": "singleton values of p, q",
+  "expected": "(1, 0.4)",
+  "computed": "(1, 0.4)",
+  "passed": true
+ },
+ {
+  "statement": "Figure 1(a)-(d): one score, a ladder of matchings",
+  "quantity": "best single assignment",
+  "expected": "(1, 0)",
+  "computed": "(1, 0)",
+  "passed": true
+ },
+ {
+  "statement": "Figure 1(a)-(d): one score, a ladder of matchings",
+  "quantity": "hits under maximum matching",
+  "expected": "[10, 3]",
+  "computed": "[10, 3]",
+  "passed": true
+ },
+ {
+  "statement": "Figure 1(a)-(d): one score, a ladder of matchings",
+  "quantity": "hits under the official matcher",
+  "expected": "[10, 0]",
+  "computed": "[10, 0]",
+  "passed": true
+ },
+ {
+  "statement": "Figure 1(a)-(d): one score, a ladder of matchings",
+  "quantity": "component is expressible",
+  "expected": "False",
+  "computed": "False",
+  "passed": true
+ },
+ {
+  "statement": "Figure 1(e), Table S22: the greedy chain misses the nearest valid target",
+  "quantity": "greedy target of a, b, d",
+  "expected": "(0.9, 0.2, 0)",
+  "computed": "(0.9, 0.2, 0)",
+  "passed": true
+ },
+ {
+  "statement": "Figure 1(e), Table S22: the greedy chain misses the nearest valid target",
+  "quantity": "projected target",
+  "expected": "(0, 0.9, 0.2)",
+  "computed": "(0, 0.9, 0.2)",
+  "passed": true
+ },
+ {
+  "statement": "Figure 1(e), Table S22: the greedy chain misses the nearest valid target",
+  "quantity": "<T*, z>",
+  "expected": "0.4051",
+  "computed": "0.4051",
+  "passed": true
+ },
+ {
+  "statement": "Figure 1(e), Table S22: the greedy chain misses the nearest valid target",
+  "quantity": "<T#, z>",
+  "expected": "1.0996",
+  "computed": "1.0996",
+  "passed": true
+ },
+ {
+  "statement": "Figure 1(e), Table S22: the greedy chain misses the nearest valid target",
+  "quantity": "cross-entropy to T*",
+  "expected": "5.91",
+  "computed": "5.91",
+  "passed": true
+ },
+ {
+  "statement": "Figure 1(e), Table S22: the greedy chain misses the nearest valid target",
+  "quantity": "cross-entropy to T#",
+  "expected": "5.22",
+  "computed": "5.22",
+  "passed": true
+ },
+ {
+  "statement": "Figure 1(e), Table S22: the greedy chain misses the nearest valid target",
+  "quantity": "greedy value, logits stored to 0.001",
+  "expected": "0.4047",
+  "computed": "0.4047",
+  "passed": true
+ },
+ {
+  "statement": "Figure 1(e), Table S22: the greedy chain misses the nearest valid target",
+  "quantity": "validated bound, logits stored to 0.001",
+  "expected": "1.0999",
+  "computed": "1.0999",
+  "passed": true
+ },
+ {
+  "statement": "Figure 1(e), Table S22: the greedy chain misses the nearest valid target",
+  "quantity": "certified gap",
+  "expected": "0",
+  "computed": "0",
+  "passed": true
+ },
+ {
+  "statement": "Figure 1(e), Table S22: the greedy chain misses the nearest valid target",
+  "quantity": "certificate accepted",
+  "expected": "True",
+  "computed": "True",
+  "passed": true
+ },
+ {
+  "statement": "Figure 1(e), Table S22: the greedy chain misses the nearest valid target",
+  "quantity": "nodes",
+  "expected": "1",
+  "computed": "1",
+  "passed": true
+ },
+ {
+  "statement": "Figure 1(f), Proposition 7(i): a hypothesis that does not exist yet",
+  "quantity": "value of the new hypothesis",
+  "expected": "0.6",
+  "computed": "0.6",
+  "passed": true
+ },
+ {
+  "statement": "Figure 1(f), Proposition 7(i): a hypothesis that does not exist yet",
+  "quantity": "deficit before (%)",
+  "expected": "35",
+  "computed": "35",
+  "passed": true
+ },
+ {
+  "statement": "Figure 1(f), Proposition 7(i): a hypothesis that does not exist yet",
+  "quantity": "deficit after (%)",
+  "expected": "5",
+  "computed": "5",
+  "passed": true
+ },
+ {
+  "statement": "Figure 1(f), Proposition 7(i): a hypothesis that does not exist yet",
+  "quantity": "competition before (%)",
+  "expected": "0",
+  "computed": "0",
+  "passed": true
+ },
+ {
+  "statement": "Figure 1(f), Proposition 7(i): a hypothesis that does not exist yet",
+  "quantity": "levels of p, q, p'",
+  "expected": "(1, 0, 0.9)",
+  "computed": "(1, 0, 0.9)",
+  "passed": true
+ },
+ {
+  "statement": "Figure 1(g), Corollary 5: copies are not duplicates",
+  "quantity": "{p, copy}",
+  "expected": "(1, 0.3)",
+  "computed": "(1, 0.3)",
+  "passed": true
+ },
+ {
+  "statement": "Figure 1(g), Corollary 5: copies are not duplicates",
+  "quantity": "{p, q, copy}",
+  "expected": "(1, 0.3, 0)",
+  "computed": "(1, 0.3, 0)",
+  "passed": true
+ },
+ {
+  "statement": "Figure 1(g), Corollary 5: copies are not duplicates",
+  "quantity": "copy ranked before q",
+  "expected": "(1, 0, 0.3)",
+  "computed": "(1, 0, 0.3)",
+  "passed": true
+ },
+ {
+  "statement": "Figure 1(g), Corollary 5: copies are not duplicates",
+  "quantity": "{i, j} on intervals",
+  "expected": "(1, 0.3)",
+  "computed": "(1, 0.3)",
+  "passed": true
+ },
+ {
+  "statement": "Figure 1(g), Corollary 5: copies are not duplicates",
+  "quantity": "copy of i ranked last",
+  "expected": "(1, 0, 1)",
+  "computed": "(1, 0, 1)",
+  "passed": true
+ },
+ {
+  "statement": "Figure 1(g), Corollary 5: copies are not duplicates",
+  "quantity": "its marginal",
+  "expected": "0.7",
+  "computed": "0.7",
+  "passed": true
+ },
+ {
+  "statement": "Figure 4, Algorithm S1: one image through the effective target",
+  "quantity": "returned target",
+  "expected": "(0.2, 0, 0.9, 0.5, 0)",
+  "computed": "(0.2, 0, 0.9, 0.5, 0)",
+  "passed": true
+ },
+ {
+  "statement": "Figure 4, Algorithm S1: one image through the effective target",
+  "quantity": "effective target",
+  "expected": "(0.2, 0.905, 0.9, 0, 0)",
+  "computed": "(0.2, 0.905, 0.9, 0, 0)",
+  "passed": true
+ },
+ {
+  "statement": "Figure 4, Algorithm S1: one image through the effective target",
+  "quantity": "strict target",
+  "expected": "(0.2, 0, 0.9, 0, 0)",
+  "computed": "(0.2, 0, 0.9, 0, 0)",
+  "passed": true
+ },
+ {
+  "statement": "Figure 4, Algorithm S1: one image through the effective target",
+  "quantity": "normalizer Z",
+  "expected": "2.005",
+  "computed": "2.005",
+  "passed": true
+ },
+ {
+  "statement": "Figure 4, Algorithm S1: one image through the effective target",
+  "quantity": "loss shares",
+  "expected": "(1.84, 0.27, 0.31, 0.30, 0.25)",
+  "computed": "(1.84, 0.27, 0.31, 0.30, 0.25)",
+  "passed": true
+ },
+ {
+  "statement": "Figure 4, Algorithm S1: one image through the effective target",
+  "quantity": "hinge of b on B at thresholds",
+  "expected": "[1, 2]",
+  "computed": "[1, 2]",
+  "passed": true
+ },
+ {
+  "statement": "Figure 4, Algorithm S1: one image through the effective target",
+  "quantity": "level-mass shortfall of the conflict",
+  "expected": "0.3",
+  "computed": "0.3",
+  "passed": true
+ },
+ {
+  "statement": "Figure 4, Algorithm S1: one image through the effective target",
+  "quantity": "repair gives k the level",
+  "expected": "(0.3)",
+  "computed": "(0.3)",
+  "passed": true
+ },
+ {
+  "statement": "Proposition 2: ignore regions can lift the official count above the exact one",
+  "quantity": "AP under maximum matching",
+  "expected": "44.49",
+  "computed": "44.49",
+  "passed": true
+ },
+ {
+  "statement": "Proposition 2: ignore regions can lift the official count above the exact one",
+  "quantity": "official AP",
+  "expected": "45.33",
+  "computed": "45.33",
+  "passed": true
+ },
+ {
+  "statement": "Proposition 2: ignore regions can lift the official count above the exact one",
+  "quantity": "IoA of d2 with the region",
+  "expected": "0.72",
+  "computed": "0.72",
+  "passed": true
+ },
+ {
+  "statement": "Theorem 1: admission across categories is a separate decision",
+  "quantity": "AP of admissions (A, A)",
+  "expected": "50.00",
+  "computed": "50.00",
+  "passed": true
+ },
+ {
+  "statement": "Theorem 1: admission across categories is a separate decision",
+  "quantity": "AP of admissions (B, A)",
+  "expected": "75.25",
+  "computed": "75.25",
+  "passed": true
+ },
+ {
+  "statement": "Proposition 6: what a single partner cannot express",
+  "quantity": "AP of the maximum-weight member",
+  "expected": "42.72",
+  "computed": "42.72",
+  "passed": true
+ },
+ {
+  "statement": "Proposition 6: what a single partner cannot express",
+  "quantity": "AP of the oracle",
+  "expected": "45.25",
+  "computed": "45.25",
+  "passed": true
+ },
+ {
+  "statement": "Proposition 6: what a single partner cannot express",
+  "quantity": "pooled instance, oracle, exact",
+  "expected": "46.83",
+  "computed": "46.83",
+  "passed": true
+ },
+ {
+  "statement": "Proposition 6: what a single partner cannot express",
+  "quantity": "pooled instance, best member, exact",
+  "expected": "42.72",
+  "computed": "42.72",
+  "passed": true
+ },
+ {
+  "statement": "Proposition 6: what a single partner cannot express",
+  "quantity": "pooled instance, oracle, official",
+  "expected": "35.84",
+  "computed": "35.84",
+  "passed": true
+ },
+ {
+  "statement": "Proposition 6: what a single partner cannot express",
+  "quantity": "pooled instance, best member, official",
+  "expected": "36.93",
+  "computed": "36.93",
+  "passed": true
+ },
+ {
+  "statement": "Proposition 13: partners recorded on entry break the chain, coherent ones do not",
+  "quantity": "support pairs of p",
+  "expected": "[(0, 1, 1), (0, 2, 1), (0, 3, 1)]",
+  "computed": "[(0, 1, 1), (0, 2, 1), (0, 3, 1)]",
+  "passed": true
+ },
+ {
+  "statement": "Proposition 13: partners recorded on entry break the chain, coherent ones do not",
+  "quantity": "IoU(p, B) after moving p onto A",
+  "expected": "0.5873",
+  "computed": "0.5873",
+  "passed": true
+ },
+ {
+  "statement": "Proposition 13: partners recorded on entry break the chain, coherent ones do not",
+  "quantity": "level of q before and after",
+  "expected": "(0.3, 0.2)",
+  "computed": "(0.3, 0.2)",
+  "passed": true
+ },
+ {
+  "statement": "Proposition 14: the projection can be nearer than every assignment target",
+  "quantity": "valid targets and their values",
+  "expected": "{'(0, 0.9, 0.3)': 3.3, '(0.3, 0.9, 0)': 2.7, '(0.9, 0.3, 0)': 0.9}",
+  "computed": "{'(0, 0.9, 0.3)': 3.3, '(0.3, 0.9, 0)': 2.7, '(0.9, 0.3, 0)': 0.9}",
+  "passed": true
+ },
+ {
+  "statement": "Proposition 14: the projection can be nearer than every assignment target",
+  "quantity": "component is expressible",
+  "expected": "True",
+  "computed": "True",
+  "passed": true
+ },
+ {
+  "statement": "Proposition 14: the projection can be nearer than every assignment target",
+  "quantity": "assignment target",
+  "expected": "(0.9, 0.3, 0)",
+  "computed": "(0.9, 0.3, 0)",
+  "passed": true
+ },
+ {
+  "statement": "Proposition 14: the projection can be nearer than every assignment target",
+  "quantity": "distance to the projection (nats)",
+  "expected": "2.4",
+  "computed": "2.4",
+  "passed": true
+ },
+ {
+  "statement": "Proposition 14: the projection can be nearer than every assignment target",
+  "quantity": "combined weight of the wrong assignment",
+  "expected": "3.43",
+  "computed": "3.43",
+  "passed": true
+ },
+ {
+  "statement": "Proposition 14: the projection can be nearer than every assignment target",
+  "quantity": "combined weight of the ladder optimum",
+  "expected": "3.0",
+  "computed": "3.0",
+  "passed": true
+ },
+ {
+  "statement": "Proposition 14: the projection can be nearer than every assignment target",
+  "quantity": "divisor that restores the order",
+  "expected": "1/100",
+  "computed": "1/100",
+  "passed": true
+ },
+ {
+  "statement": "Proposition 5: both orders of two interchangeable hypotheses can be stable",
+  "quantity": "fixed point from a above b",
+  "expected": "(0.24, 0.16)",
+  "computed": "(0.24, 0.16)",
+  "passed": true
+ },
+ {
+  "statement": "Proposition 5: both orders of two interchangeable hypotheses can be stable",
+  "quantity": "limit from b above a",
+  "expected": "(0, 0.4)",
+  "computed": "(0, 0.4)",
+  "passed": true
+ },
+ {
+  "statement": "Proposition 5: both orders of two interchangeable hypotheses can be stable",
+  "quantity": "loss of the first order (nats)",
+  "expected": "0.991",
+  "computed": "0.991",
+  "passed": true
+ },
+ {
+  "statement": "Proposition 5: both orders of two interchangeable hypotheses can be stable",
+  "quantity": "loss of the second order (nats)",
+  "expected": "0.673",
+  "computed": "0.673",
+  "passed": true
+ },
+ {
+  "statement": "Proposition 5: both orders of two interchangeable hypotheses can be stable",
+  "quantity": "top-one coverage, first order",
+  "expected": "0.24",
+  "computed": "0.24",
+  "passed": true
+ },
+ {
+  "statement": "Proposition 5: both orders of two interchangeable hypotheses can be stable",
+  "quantity": "top-one coverage, second order",
+  "expected": "0.40",
+  "computed": "0.40",
+  "passed": true
+ },
+ {
+  "statement": "Proposition 8, Figures 2(d) and S3(f): moves, and thresholds that disagree",
+  "quantity": "rank before a move",
+  "expected": "2",
+  "computed": "2",
+  "passed": true
+ },
+ {
+  "statement": "Proposition 8, Figures 2(d) and S3(f): moves, and thresholds that disagree",
+  "quantity": "rank and moves with one move",
+  "expected": "(3, 1)",
+  "computed": "(3, 1)",
+  "passed": true
+ },
+ {
+  "statement": "Proposition 8, Figures 2(d) and S3(f): moves, and thresholds that disagree",
+  "quantity": "per-threshold bound",
+  "expected": "1.5",
+  "computed": "1.5",
+  "passed": true
+ },
+ {
+  "statement": "Proposition 8, Figures 2(d) and S3(f): moves, and thresholds that disagree",
+  "quantity": "best single configuration",
+  "expected": "1.0",
+  "computed": "1.0",
+  "passed": true
+ },
+ {
+  "statement": "Proposition 9(iii), Figure S2(b): nesting decides who holds a slot",
+  "quantity": "IoU 0.99 and 0.61",
+  "expected": "['(1, 0)']",
+  "computed": "['(1, 0)']",
+  "passed": true
+ },
+ {
+  "statement": "Proposition 9(iii), Figure S2(b): nesting decides who holds a slot",
+  "quantity": "IoU 0.63 and 0.61",
+  "expected": "['(0, 0.3)', '(0.3, 0)']",
+  "computed": "['(0, 0.3)', '(0.3, 0)']",
+  "passed": true
+ },
+ {
+  "statement": "Proposition 9(i), (ii): what the reference set fixes",
+  "quantity": "reference chains that change with the second hypotheses",
+  "expected": "0",
+  "computed": "0",
+  "passed": true
+ },
+ {
+  "statement": "Proposition 9(i), (ii): what the reference set fixes",
+  "quantity": "valid targets that deny an exclusive second hypothesis its level",
+  "expected": "0",
+  "computed": "0",
+  "passed": true
+ },
+ {
+  "statement": "Proposition 9(i), (ii): what the reference set fixes",
+  "quantity": "exclusive cases met",
+  "expected": "-",
+  "computed": "398",
+  "passed": true
+ },
+ {
+  "statement": "Proposition 15, Figure S3(a), (b): free sets, unassigned objects and gains outside the free set",
+  "quantity": "IoU of the primaries with g and h",
+  "expected": "7/13 and 1/4",
+  "computed": "7/13 and 1/4",
+  "passed": true
+ },
+ {
+  "statement": "Proposition 15, Figure S3(a), (b): free sets, unassigned objects and gains outside the free set",
+  "quantity": "IoU(g, h)",
+  "expected": "7/13",
+  "computed": "7/13",
+  "passed": true
+ },
+ {
+  "statement": "Proposition 15, Figure S3(a), (b): free sets, unassigned objects and gains outside the free set",
+  "quantity": "rank of the primaries",
+  "expected": "1",
+  "computed": "1",
+  "passed": true
+ },
+ {
+  "statement": "Proposition 15, Figure S3(a), (b): free sets, unassigned objects and gains outside the free set",
+  "quantity": "free set",
+  "expected": "[1]",
+  "computed": "[1]",
+  "passed": true
+ },
+ {
+  "statement": "Proposition 15, Figure S3(a), (b): free sets, unassigned objects and gains outside the free set",
+  "quantity": "gain of a box placed on g",
+  "expected": "1.0",
+  "computed": "1.0",
+  "passed": true
+ },
+ {
+  "statement": "Proposition 15, Figure S3(a), (b): free sets, unassigned objects and gains outside the free set",
+  "quantity": "free rule in panel (a) picks g",
+  "expected": "0",
+  "computed": "0",
+  "passed": true
+ },
+ {
+  "statement": "Proposition 15, Figure S3(a), (b): free sets, unassigned objects and gains outside the free set",
+  "quantity": "unassigned rule in panel (a) finds",
+  "expected": "-1",
+  "computed": "-1",
+  "passed": true
+ },
+ {
+  "statement": "Proposition 20, Figure S4(a): zeroing, pair-by-pair repair and class-exclusive repair",
+  "quantity": "projection of class 0",
+  "expected": "(0.5, 0, 1)",
+  "computed": "(0.5, 0, 1)",
+  "passed": true
+ },
+ {
+  "statement": "Proposition 20, Figure S4(a): zeroing, pair-by-pair repair and class-exclusive repair",
+  "quantity": "projection of class 1",
+  "expected": "(1, 1, 0)",
+  "computed": "(1, 1, 0)",
+  "passed": true
+ },
+ {
+  "statement": "Proposition 20, Figure S4(a): zeroing, pair-by-pair repair and class-exclusive repair",
+  "quantity": "mass kept by zeroing",
+  "expected": "3.0",
+  "computed": "3.0",
+  "passed": true
+ },
+ {
+  "statement": "Proposition 20, Figure S4(a): zeroing, pair-by-pair repair and class-exclusive repair",
+  "quantity": "pair-by-pair repair",
+  "expected": "2.5",
+  "computed": "2.5",
+  "passed": true
+ },
+ {
+  "statement": "Proposition 20, Figure S4(a): zeroing, pair-by-pair repair and class-exclusive repair",
+  "quantity": "class-exclusive repair",
+  "expected": "3.0",
+  "computed": "3.0",
+  "passed": true
+ },
+ {
+  "statement": "Proposition 20, Figure S4(a): zeroing, pair-by-pair repair and class-exclusive repair",
+  "quantity": "class-agnostic bound",
+  "expected": "3.0",
+  "computed": "3.0",
+  "passed": true
+ },
+ {
+  "statement": "Proposition 20, Figure S4(a): zeroing, pair-by-pair repair and class-exclusive repair",
+  "quantity": "one class per anchor, best",
+  "expected": "1.0",
+  "computed": "1.0",
+  "passed": true
+ },
+ {
+  "statement": "Proposition 20, Figure S4(a): zeroing, pair-by-pair repair and class-exclusive repair",
+  "quantity": "one class per anchor, bound",
+  "expected": "1.5",
+  "computed": "1.5",
+  "passed": true
+ },
+ {
+  "statement": "Proposition 1, Theorem 2(ii): every nested family with 3 hypotheses, 2 objects, 3 thresholds",
+  "quantity": "nested families",
+  "expected": "4096",
+  "computed": "4096",
+  "passed": true
+ },
+ {
+  "statement": "Proposition 1, Theorem 2(ii): every nested family with 3 hypotheses, 2 objects, 3 thresholds",
+  "quantity": "chains of bases",
+  "expected": "6727",
+  "computed": "6727",
+  "passed": true
+ },
+ {
+  "statement": "Proposition 1, Theorem 2(ii): every nested family with 3 hypotheses, 2 objects, 3 thresholds",
+  "quantity": "greedy prefixes attain V_K at every budget and threshold",
+  "expected": "True",
+  "computed": "True",
+  "passed": true
+ },
+ {
+  "statement": "Proposition 1, Theorem 2(ii): every nested family with 3 hypotheses, 2 objects, 3 thresholds",
+  "quantity": "static targets are exactly the chains of bases",
+  "expected": "True",
+  "computed": "True",
+  "passed": true
+ },
+ {
+  "statement": "Theorem 1: executed gains maximize pooled AP over all rankings",
+  "quantity": "largest gain of any ranking over the oracle (AP)",
+  "expected": "0.0",
+  "computed": "0.0",
+  "passed": true
+ },
+ {
+  "statement": "Proposition 4, Theorem 2: the projection against exhaustive enumeration",
+  "quantity": "components with a value below the optimum",
+  "expected": "0",
+  "computed": "0",
+  "passed": true
+ },
+ {
+  "statement": "Proposition 4, Theorem 2: the projection against exhaustive enumeration",
+  "quantity": "invalid outputs",
+  "expected": "0",
+  "computed": "0",
+  "passed": true
+ },
+ {
+  "statement": "Proposition 4, Theorem 2: the projection against exhaustive enumeration",
+  "quantity": "rejected certificates",
+  "expected": "0",
+  "computed": "0",
+  "passed": true
+ },
+ {
+  "statement": "Proposition 4, Theorem 2: the projection against exhaustive enumeration",
+  "quantity": "greedy target suboptimal",
+  "expected": "-",
+  "computed": "8 of 2000",
+  "passed": true
+ },
+ {
+  "statement": "Proposition 4, Theorem 2: the projection against exhaustive enumeration",
+  "quantity": "LP-order rounding suboptimal",
+  "expected": "-",
+  "computed": "0 of 2000",
+  "passed": true
+ },
+ {
+  "statement": "Proposition 4, Theorem 2: the projection against exhaustive enumeration",
+  "quantity": "step-deviation search suboptimal",
+  "expected": "-",
+  "computed": "0 of 2000",
+  "passed": true
+ },
+ {
+  "statement": "Proposition 12: with two thresholds the component program is integral",
+  "quantity": "fractional root solutions",
+  "expected": "0",
+  "computed": "0",
+  "passed": true
+ },
+ {
+  "statement": "Proposition 12: with two thresholds the component program is integral",
+  "quantity": "root bounds above the optimum",
+  "expected": "0",
+  "computed": "0",
+  "passed": true
+ },
+ {
+  "statement": "Proposition 21: logits stored on a grid",
+  "quantity": "targets whose value moves by more than the grid step times the level mass",
+  "expected": "0",
+  "computed": "0",
+  "passed": true
+ },
+ {
+  "statement": "Proposition 21: logits stored on a grid",
+  "quantity": "stored optima farther than twice that from the projection",
+  "expected": "0",
+  "computed": "0",
+  "passed": true
+ },
+ {
+  "statement": "Lemma 1: a step on a certified target does not raise the objective by more than its gap",
+  "quantity": "steps that break the inequality",
+  "expected": "0",
+  "computed": "0",
+  "passed": true
+ },
+ {
+  "statement": "Proposition 11: a better valid target differs from the greedy one on at least three hypotheses",
+  "quantity": "fewest changed hypotheses among improvements",
+  "expected": "3",
+  "computed": "3",
+  "passed": true
+ },
+ {
+  "statement": "Proposition 11: a better valid target differs from the greedy one on at least three hypotheses",
+  "quantity": "improving targets met",
+  "expected": "-",
+  "computed": "14",
+  "passed": true
+ },
+ {
+  "statement": "Proposition 10: scores within half a level reproduce the target and rank optimally",
+  "quantity": "targets or rankings changed",
+  "expected": "0",
+  "computed": "0",
+  "passed": true
+ },
+ {
+  "statement": "Proposition 2: official true positives never exceed the exact ones without ignore regions",
+  "quantity": "prefixes above the exact count",
+  "expected": "0",
+  "computed": "0",
+  "passed": true
+ },
+ {
+  "statement": "Proposition 3, Corollaries 1 and 2: fit bound and drift certificate",
+  "quantity": "subsets that move more than the certificate",
+  "expected": "0",
+  "computed": "0",
+  "passed": true
+ },
+ {
+  "statement": "Proposition 3, Corollaries 1 and 2: fit bound and drift certificate",
+  "quantity": "violations of the regret bound",
+  "expected": "0",
+  "computed": "0",
+  "passed": true
+ },
+ {
+  "statement": "Corollary 3: one list under two similarities",
+  "quantity": "budgets at which a bound fails",
+  "expected": "0",
+  "computed": "0",
+  "passed": true
+ },
+ {
+  "statement": "Proposition 7(ii), Corollary 4: the deficit splits exactly, and what admission changes",
+  "quantity": "thresholds where the split fails",
+  "expected": "0",
+  "computed": "0",
+  "passed": true
+ },
+ {
+  "statement": "Proposition 7(ii), Corollary 4: the deficit splits exactly, and what admission changes",
+  "quantity": "admission steps that break Corollary 4",
+  "expected": "0",
+  "computed": "0",
+  "passed": true
+ },
+ {
+  "statement": "Proposition 7(ii), Corollary 4: the deficit splits exactly, and what admission changes",
+  "quantity": "steps where competition grows",
+  "expected": "-",
+  "computed": "892 of 9600",
+  "passed": true
+ },
+ {
+  "statement": "Proposition 8(ii): the fewest moves against exhaustive search",
+  "quantity": "graphs that disagree",
+  "expected": "0",
+  "computed": "0",
+  "passed": true
+ },
+ {
+  "statement": "Proposition 16: greedy placement of second hypotheses",
+  "quantity": "scenes below half of the best",
+  "expected": "0",
+  "computed": "0",
+  "passed": true
+ },
+ {
+  "statement": "Proposition 16: greedy placement of second hypotheses",
+  "quantity": "greedy rule, share of the best (%), 60 scenes of this repository",
+  "expected": "96 to 99",
+  "computed": "96",
+  "passed": true
+ },
+ {
+  "statement": "Proposition 16: greedy placement of second hypotheses",
+  "quantity": "free rule, share of the best (%), 60 scenes of this repository",
+  "expected": "78 to 92",
+  "computed": "87",
+  "passed": true
+ },
+ {
+  "statement": "Proposition 17: the mask sharing threshold in closed form",
+  "quantity": "ordered pairs of non-empty 3x3 masks",
+  "expected": "261121",
+  "computed": "261121",
+  "passed": true
+ },
+ {
+  "statement": "Proposition 17: the mask sharing threshold in closed form",
+  "quantity": "pixel-count patterns that disagree",
+  "expected": "0",
+  "computed": "0",
+  "passed": true
+ },
+ {
+  "statement": "Proposition 17: the mask sharing threshold in closed form",
+  "quantity": "count triples up to 24",
+  "expected": "15576",
+  "computed": "15576",
+  "passed": true
+ },
+ {
+  "statement": "Proposition 17: the mask sharing threshold in closed form",
+  "quantity": "triples that disagree",
+  "expected": "0",
+  "computed": "0",
+  "passed": true
+ },
+ {
+  "statement": "Proposition 17: the mask sharing threshold in closed form",
+  "quantity": "two masks sharing 8 pixels, one distant pixel each",
+  "expected": "9/10",
+  "computed": "9/10",
+  "passed": true
+ },
+ {
+  "statement": "Proposition 18: keypoint sharing bounds",
+  "quantity": "lower bound above the upper bound",
+  "expected": "0",
+  "computed": "0",
+  "passed": true
+ },
+ {
+  "statement": "Proposition 18: keypoint sharing bounds",
+  "quantity": "largest gap between the bounds",
+  "expected": "0.015",
+  "computed": "0.010",
+  "passed": true
+ },
+ {
+  "statement": "Propositions 19 and 20(iii): what zeroing loses and what the repair keeps",
+  "quantity": "shortfalls above the zeroed level",
+  "expected": "0",
+  "computed": "0",
+  "passed": true
+ },
+ {
+  "statement": "Propositions 19 and 20(iii): what zeroing loses and what the repair keeps",
+  "quantity": "repairs that keep less than zeroing",
+  "expected": "0",
+  "computed": "0",
+  "passed": true
+ },
+ {
+  "statement": "Propositions 19 and 20(iii): what zeroing loses and what the repair keeps",
+  "quantity": "repairs with a conflict left",
+  "expected": "0",
+  "computed": "0",
+  "passed": true
+ },
+ {
+  "statement": "Propositions 19 and 20(iii): what zeroing loses and what the repair keeps",
+  "quantity": "images with a conflict",
+  "expected": "-",
+  "computed": "120",
+  "passed": true
+ },
+ {
+  "statement": "Tables S10, S16 and S24: statistics recomputed from the reported per-seed values",
+  "quantity": "paired 95% intervals that differ, of 32",
+  "expected": "0",
+  "computed": "0",
+  "passed": true
+ },
+ {
+  "statement": "Tables S10, S16 and S24: statistics recomputed from the reported per-seed values",
+  "quantity": "family by count interaction, crowdhuman",
+  "expected": "-0.12 [-0.31, 0.07]",
+  "computed": "-0.12 [-0.31, 0.07]",
+  "passed": true
+ },
+ {
+  "statement": "Tables S10, S16 and S24: statistics recomputed from the reported per-seed values",
+  "quantity": "family by count interaction, coco",
+  "expected": "-0.05 [-0.13, 0.03]",
+  "computed": "-0.05 [-0.13, 0.03]",
+  "passed": true
+ },
+ {
+  "statement": "Tables S10, S16 and S24: statistics recomputed from the reported per-seed values",
+  "quantity": "Shapley value of F",
+  "expected": "0.66",
+  "computed": "0.663",
+  "passed": true
+ },
+ {
+  "statement": "Tables S10, S16 and S24: statistics recomputed from the reported per-seed values",
+  "quantity": "Shapley value of S",
+  "expected": "0.73",
+  "computed": "0.733",
+  "passed": true
+ },
+ {
+  "statement": "Tables S10, S16 and S24: statistics recomputed from the reported per-seed values",
+  "quantity": "Shapley value of R",
+  "expected": "0.25",
+  "computed": "0.248",
+  "passed": true
+ },
+ {
+  "statement": "Tables S10, S16 and S24: statistics recomputed from the reported per-seed values",
+  "quantity": "Shapley value of C",
+  "expected": "0.20",
+  "computed": "0.200",
+  "passed": true
+ },
+ {
+  "statement": "Tables S10, S16 and S24: statistics recomputed from the reported per-seed values",
+  "quantity": "Shapley value of U",
+  "expected": "0.14",
+  "computed": "0.135",
+  "passed": true
+ },
+ {
+  "statement": "Tables S10, S16 and S24: statistics recomputed from the reported per-seed values",
+  "quantity": "interaction index of F and S",
+  "expected": "-0.35",
+  "computed": "-0.35",
+  "passed": true
+ },
+ {
+  "statement": "Tables S10, S16 and S24: statistics recomputed from the reported per-seed values",
+  "quantity": "Holm-adjusted p, CrowdHuman, recipe",
+  "expected": "1e-07",
+  "computed": "1e-07",
+  "passed": true
+ },
+ {
+  "statement": "Tables S10, S16 and S24: statistics recomputed from the reported per-seed values",
+  "quantity": "Holm-adjusted p, CrowdHuman, family",
+  "expected": "7e-04",
+  "computed": "7e-04",
+  "passed": true
+ },
+ {
+  "statement": "Tables S10, S16 and S24: statistics recomputed from the reported per-seed values",
+  "quantity": "Holm-adjusted p, COCO, recipe",
+  "expected": "1e-05",
+  "computed": "1e-05",
+  "passed": true
+ },
+ {
+  "statement": "Tables S10, S16 and S24: statistics recomputed from the reported per-seed values",
+  "quantity": "Holm-adjusted p, COCO, family",
+  "expected": "7e-02",
+  "computed": "7e-02",
+  "passed": true
+ },
+ {
+  "statement": "Tables S10, S16 and S24: statistics recomputed from the reported per-seed values",
+  "quantity": "Holm-adjusted p, CrowdPose OKS AP, family",
+  "expected": "9e-03",
+  "computed": "9e-03",
+  "passed": true
+ },
+ {
+  "statement": "Tables S10, S16 and S24: statistics recomputed from the reported per-seed values",
+  "quantity": "Holm-adjusted p, OCHuman mask AP, family",
+  "expected": "2e-02",
+  "computed": "2e-02",
+  "passed": true
+ },
+ {
+  "statement": "Implementation: the compiled kernel against the reference",
+  "quantity": "images with a different chain, partner, support pair or free set",
+  "expected": "0",
+  "computed": "0",
+  "passed": true
+ }
+]

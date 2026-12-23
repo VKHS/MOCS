@@ -1,0 +1,109 @@
+{
+ "note": "Measured with this repository on COCO128 (128 images of COCO train2017) with the released YOLO26-n weights at 640 pixels, one CPU core. The network was trained on these images, so the numbers illustrate the tools and are not an evaluation.",
+ "commands": [
+  "python -m mocs convert yolo --source coco128.yaml --output coco128.json",
+  "python -m mocs predict --weights yolo26n.pt --annotations coco128.json --output released.json --device cpu",
+  "python -m mocs evaluate --predictions released.json --annotations coco128.json",
+  "python -m mocs diagnose --predictions released.json --annotations coco128.json",
+  "python -m mocs train --config configs/recipe/mocs.yaml --set task=detect model=yolo26n.pt data=coco128.yaml imgsz=640 epochs=1 batch=16 device=cpu optimizer=SGD lr0=0 lrf=0 warmup_epochs=0 mosaic=0 fliplr=0 scale=0 translate=0 hsv_h=0 hsv_s=0 hsv_v=0 erasing=0  (one pass with a learning rate of zero; the row of mocs_targets.csv is stored under 'targets')"
+ ],
+ "evaluate": {
+  "images": 128,
+  "AP_COCO": 48.5376,
+  "AP_glob_100": 48.2922,
+  "AP_exact_100": 48.2963,
+  "AP50": 64.2052
+ },
+ "diagnose": {
+  "images": 128,
+  "objects": 929,
+  "accounting": {
+   "native": 48.29218271973274,
+   "oracle": 65.57662808534377,
+   "shares": {
+    "B": 4.7916225949295095,
+    "D": 4.355933837665925,
+    "Q": 0.452757146877057,
+    "M": 0.007625487135037189,
+    "R": 0.01015528230536944,
+    "X": 4.593819570219573,
+    "C": 3.072531446478557
+   }
+  },
+  "headroom": {
+   "oracle": 65.5836006135825,
+   "R1": 65.5836006135825,
+   "R2": 65.53856659679131,
+   "upper_bound": 0.0,
+   "non_expressible_mass": 0.21528525296017223
+  },
+  "deficit": {
+   "total": 38.46071044133477,
+   "geometric": 38.46071044133477,
+   "competition": 0.0,
+   "geometric_by_threshold": [
+    13.993541442411194,
+    16.576964477933263,
+    19.268030139935416,
+    22.92787944025834,
+    27.44886975242196,
+    33.47685683530678,
+    42.6264800861141,
+    53.283100107642625,
+    68.9989235737352,
+    86.0064585575888
+   ],
+   "competition_by_threshold": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "by_budget": {
+    "1": 87.24434876210981,
+    "3": 69.42949407965554,
+    "10": 46.318622174381055,
+    "30": 38.72981700753498,
+    "100": 38.46071044133477,
+    "300": 38.46071044133477
+   }
+  },
+  "wedge_share": 6.436038366203254,
+  "projection": {
+   "components_forced_percent": 0.5148005148005148,
+   "components_nested_percent": 0.7722007722007722,
+   "components_one_object_percent": 97.94079794079794,
+   "components_one_run_percent": 0.3861003861003861,
+   "components_root_percent": 0.3861003861003861,
+   "components": 777,
+   "changed_percent": 0.0,
+   "executed": 799,
+   "largest_gap": 0.0
+  }
+ },
+ "targets": {
+  "carriers": 851,
+  "component_forced": 6,
+  "component_nested": 5,
+  "component_one_object": 797,
+  "component_one_run": 3,
+  "component_root": 9,
+  "destinations": 0,
+  "gap_nats": 0.0,
+  "host_positives": 926,
+  "images": 128,
+  "kept_host": 224,
+  "kept_mass": 133.699,
+  "pairs": 37625,
+  "second_carriers": 0,
+  "support": 0,
+  "target_mass": 728.999,
+  "zeroed": 0
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "note": "Computed by `python -m mocs census --annotations instances_val2017.json`; crowd regions are left out. No detector is involved.",
+ "dataset": "COCO val2017",
+ "images": 5000,
+ "objects": 36335,
+ "objects_per_image": 7.267,
+ "same_class_pairs": 86099,
+ "shareable_mass_percent": [
+  3.489197743222788,
+  3.489197743222788
+ ],
+ "shareable_objects_by_threshold": [
+  0.15571762763176,
+  0.08718866107059309,
+  0.05044722719141324,
+  0.028402366863905324,
+  0.014393835145176826,
+  0.007210678409247283,
+  0.003632860877941379,
+  0.0012109536259804596,
+  0.0004953901197192789,
+  0.00022017338654190175
+ ]
+}
