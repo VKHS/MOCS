@@ -1,0 +1,34 @@
+# MOCS, the complete recipe. Every field is listed; the values are the defaults of mocs.config.MOCSConfig.
+mocs:
+  # target
+  profile: ap              # ten thresholds 0.50 ... 0.95, weight 0.1 each; ap50 is the point mass at 0.50
+  target: projection       # valid target nearest the predictions, with a certified gap
+  strict: false            # true drops exception 1 (unexecuted host positives keep the host's target)
+  # candidates
+  floor: 0.001             # lowest class probability of an admitted pair
+  cap: 1000                # M, most admitted pairs per image and hypothesis set
+  union: true              # add the host's positives beyond the cap
+  # classification
+  sorting: pooled          # pooled across the batch and the memory
+  sort_weight: 0.2         # lambda
+  sort_width: 0.5          # kappa, width of the logistic step
+  background_ratio: 4      # rho, background hypotheses per positive
+  memory: 8                # Q, iterations kept in the level memory
+  normalizer: batch        # target mass of the batch; image divides every image by its own mass
+  # regression
+  regress_carriers: true   # box loss of every carrier toward its top partner
+  hinge_weight: 1.0        # beta
+  hinge_margin: 0.02       # m
+  # coupling
+  gamma: 0.1               # share of the one-to-one gradient that reaches the neck
+  # second hypothesis
+  second: none
+  gate: 0.3                # rho', lowest similarity between a primary box and a destination
+  second_box_weight: 1.0   # beta'
+  # stage D
+  teacher: ""
+  teacher_share: 0.5       # one-to-one mix of levels and teacher
+  # solver
+  node_cap: 200            # N
+  time_cap: 0.02           # seconds of branching per component after the root program
+  workers: 8               # CPU threads that label the images of a batch

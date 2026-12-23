@@ -1,0 +1,3 @@
+# A#_full: among the maximum-weight assignments the one nearest the predictions, with every other part of MOCS.
+mocs:
+  target: asharp

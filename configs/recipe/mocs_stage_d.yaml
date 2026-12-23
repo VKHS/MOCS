@@ -1,0 +1,7 @@
+# Stage D: continue a MOCS checkpoint for ten epochs with its levels mixed one to one with a set scorer on RoI features.
+#   python -m mocs teacher --weights <mocs best.pt> --data coco.yaml --output teacher.pt
+#   python -m mocs train --config configs/data/coco.yaml configs/recipe/mocs_stage_d.yaml \
+#       --set model=<mocs best.pt> epochs=10 --mocs teacher=teacher.pt
+mocs:
+  teacher: teacher.pt
+  teacher_share: 0.5

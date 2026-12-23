@@ -1,0 +1,14 @@
+# YOLO26-n-seg on COCO masks. Levels and partners use hard-mask IoU at prototype resolution, the hinge soft masks.
+train:
+  task: segment
+  model: yolo26n-seg.pt
+  data: coco.yaml
+  imgsz: 640
+  epochs: 30
+  batch: 64
+  optimizer: SGD
+  lr0: 0.002
+  cos_lr: true
+  warmup_epochs: 1
+  close_mosaic: 10
+  project: runs/coco_segment

@@ -1,0 +1,4 @@
+# The released one-to-one target under the same schedule: the control of every paired contrast.
+mocs:
+  target: control
+  gamma: 0.0

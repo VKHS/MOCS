@@ -1,0 +1,4 @@
+# A*_full-2: a second hypothesis per anchor supervised by the assignment over the enlarged list.
+mocs:
+  target: astar
+  second: assignment

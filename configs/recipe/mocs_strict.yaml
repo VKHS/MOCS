@@ -1,0 +1,3 @@
+# MOCS with the strict target: unexecuted host positives get level 0.
+mocs:
+  strict: true

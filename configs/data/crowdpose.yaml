@@ -1,0 +1,15 @@
+# YOLO26-n-pose on CrowdPose (14 joints). Build the dataset first; its YAML carries the evaluator's joint constants:
+#   python -m mocs convert crowdpose --source <CrowdPose folder> --output datasets/crowdpose
+train:
+  task: pose
+  model: yolo26n-pose.pt
+  data: datasets/crowdpose/data.yaml
+  imgsz: 640
+  epochs: 30
+  batch: 64
+  optimizer: SGD
+  lr0: 0.002
+  cos_lr: true
+  warmup_epochs: 1
+  close_mosaic: 10
+  project: runs/crowdpose

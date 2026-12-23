@@ -1,0 +1,3 @@
+# MOCS with LP-order rounding: the root program only, no branching.
+mocs:
+  target: lp_order

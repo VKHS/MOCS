@@ -1,0 +1,14 @@
+# YOLO26-n-pose on COCO keypoints. Levels, partners and the hinge use object keypoint similarity.
+train:
+  task: pose
+  model: yolo26n-pose.pt
+  data: coco-pose.yaml
+  imgsz: 640
+  epochs: 30
+  batch: 64
+  optimizer: SGD
+  lr0: 0.002
+  cos_lr: true
+  warmup_epochs: 1
+  close_mosaic: 10
+  project: runs/coco_pose

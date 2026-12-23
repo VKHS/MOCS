@@ -1,0 +1,14 @@
+# YOLO26-n boxes on COCO: fine-tuning from the released checkpoint. Settings not listed keep the released values.
+train:
+  task: detect
+  model: yolo26n.pt        # yolo26s.pt, yolo26m.pt, yolo26l.pt for the larger scales
+  data: coco.yaml
+  imgsz: 640
+  epochs: 30
+  batch: 64
+  optimizer: SGD
+  lr0: 0.002               # peak learning rate
+  cos_lr: true
+  warmup_epochs: 1
+  close_mosaic: 10         # mosaic off for the last ten epochs
+  project: runs/coco

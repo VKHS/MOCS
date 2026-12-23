@@ -1,0 +1,4 @@
+# A*_full-2 (ref): assignment targets with the destinations of MOCS-2, so that only the target family differs from it.
+mocs:
+  target: astar
+  second: free

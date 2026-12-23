@@ -1,0 +1,3 @@
+# A*_full: the assignment control with every other part of MOCS (union, carrier regression, pooled sorting, coupling).
+mocs:
+  target: astar

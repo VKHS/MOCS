@@ -1,0 +1,8 @@
+# The projected target at the simplest recipe, with the tie-aware sorting term within the image.
+mocs:
+  target: projection
+  union: false
+  sorting: within_image
+  regress_carriers: false
+  hinge_weight: 0.0
+  gamma: 0.0

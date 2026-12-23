@@ -1,0 +1,3 @@
+# MOCS-2: a second hypothesis per anchor, regressed toward a free object of the primaries' reference list.
+mocs:
+  second: free

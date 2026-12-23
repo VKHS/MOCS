@@ -1,0 +1,15 @@
+# YOLO26-n on CrowdHuman full-body boxes. Build the dataset first:
+#   python -m mocs convert crowdhuman --source <CrowdHuman folder> --output datasets/crowdhuman --boxes full
+train:
+  task: detect
+  model: yolo26n.pt
+  data: datasets/crowdhuman/data.yaml
+  imgsz: 640
+  epochs: 30
+  batch: 64
+  optimizer: SGD
+  lr0: 0.002
+  cos_lr: true
+  warmup_epochs: 1
+  close_mosaic: 10
+  project: runs/crowdhuman

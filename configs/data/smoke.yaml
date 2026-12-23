@@ -1,0 +1,15 @@
+# Execution check on the eight images of COCO8: one epoch on a CPU in about a minute. It says nothing about accuracy.
+train:
+  task: detect
+  model: yolo26n.pt
+  data: coco8.yaml
+  imgsz: 320
+  epochs: 1
+  batch: 4
+  optimizer: SGD
+  lr0: 0.0005
+  warmup_epochs: 0
+  workers: 0
+  device: cpu
+  plots: false
+  project: runs/smoke

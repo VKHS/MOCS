@@ -1,0 +1,8 @@
+# A*: maximum-weight assignment with model-chosen carriers, at the simplest recipe.
+mocs:
+  target: astar
+  union: false
+  sorting: listmle
+  regress_carriers: false
+  hinge_weight: 0.0
+  gamma: 0.0
