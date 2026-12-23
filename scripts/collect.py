@@ -23,10 +23,10 @@ RESULTS = {"metrics.json", "diagnostics.json"}
 
 
 def read(folder: Path) -> dict[str, dict[int, dict]]:
-    """``{recipe: {seed: metrics}}`` of one dataset."""
+    """``{recipe: {seed: metrics}}`` of one dataset, in the order of recipe names and seeds."""
     out: dict[str, dict[int, dict]] = {}
-    for path in sorted(folder.glob("*_s*/metrics.json")):
-        recipe, seed = re.fullmatch(r"(.+)_s(\d+)", path.parent.name).groups()
+    found = [(*re.fullmatch(r"(.+)_s(\d+)", p.parent.name).groups(), p) for p in folder.glob("*_s*/metrics.json")]
+    for recipe, seed, path in sorted(found, key=lambda entry: (entry[0], int(entry[1]))):
         metrics = json.loads(path.read_text())
         deficit = path.with_name("diagnostics.json")
         if deficit.exists():
