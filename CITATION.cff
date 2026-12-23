@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "Please cite the paper when using the method or this code."
+title: "MOCS: matching-oracle coverage supervision"
+type: software
+version: 1.0.0
+authors:
+  - given-names: Abdolvahab
+    family-names: Khalili Sadaghiani
+    affiliation: "Linköping University"
+    orcid: "https://orcid.org/0000-0003-4870-2768"
+  - given-names: Jose
+    family-names: Nunez-Yanez
+    affiliation: "Linköping University"
+repository-code: "https://github.com/VKHS/MOCS"
+preferred-citation:
+  type: article
+  title: "When One Score Suffices: Matching-Optimal Target Sets and Candidate Deficits for End-to-End Detection"
+  authors:
+    - given-names: Abdolvahab
+      family-names: Khalili Sadaghiani
+      affiliation: "Linköping University"
+      orcid: "https://orcid.org/0000-0003-4870-2768"
+    - given-names: Jose
+      family-names: Nunez-Yanez
+      affiliation: "Linköping University"
+  year: 2026
