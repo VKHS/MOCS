@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mocs"
+version = "1.0.0"
+description = "Matching-oracle coverage supervision for end-to-end object detectors"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+    { name = "Abdolvahab Khalili Sadaghiani", email = "abdolvahab.khalili.sadaghiani@liu.se" },
+    { name = "Jose Nunez-Yanez" },
+]
+keywords = ["object detection", "end-to-end detection", "matroids", "bipartite matching", "average precision", "crowded scenes"]
+dependencies = ["numpy>=1.26", "scipy>=1.11", "pyyaml>=6.0"]
+
+[project.optional-dependencies]
+train = ["torch>=2.2", "torchvision>=0.17", "ultralytics>=8.4.254,<8.5", "pycocotools>=2.0.7", "pillow>=10"]
+figures = ["matplotlib>=3.8"]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+mocs = "mocs.cli:main"
+
+[project.urls]
+Repository = "https://github.com/VKHS/MOCS"
+
+[tool.setuptools.packages.find]
+include = ["mocs*"]
+
+[tool.setuptools.package-data]
+"mocs.native" = ["*.cpp"]
+"mocs.data" = ["*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 130
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "C4", "SIM"]
+ignore = ["B905", "E731", "UP037", "B008", "SIM108"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["B023", "C408", "E402"]
+"docs/figures/*" = ["E402", "E501"]
