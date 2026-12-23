@@ -1,0 +1,22 @@
+# The base detector of the synthetic job: YOLO26-n from random weights on rendered crowds, about three minutes on two cores.
+# Render the crowds first:  python -m mocs synthesize --output datasets/synthetic
+train:
+  task: detect
+  model: yolo26n.yaml      # the architecture alone, no released checkpoint
+  pretrained: false
+  data: datasets/synthetic/data.yaml
+  imgsz: 192
+  epochs: 40
+  batch: 16
+  optimizer: AdamW
+  lr0: 0.004
+  lrf: 0.05
+  cos_lr: true
+  warmup_epochs: 2
+  mosaic: 0.0
+  close_mosaic: 0
+  amp: false               # otherwise the trainer downloads a checkpoint to test mixed precision
+  plots: false
+  val: false
+  workers: 0
+  project: runs/synthetic

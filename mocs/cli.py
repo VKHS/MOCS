@@ -192,6 +192,13 @@ def convert(args) -> int:
     return 0
 
 
+def synthesize(args) -> int:
+    from .data.synthetic import synthesize as render
+
+    print(render(args.output, args.train, args.val, args.size, args.seed))
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="python -m mocs", description="Matching-oracle coverage supervision.")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -266,6 +273,13 @@ def build_parser() -> argparse.ArgumentParser:
     c.add_argument("--split", default="val", help="split of the dataset YAML for 'yolo'")
     c.add_argument("--boxes", default="full", choices=("full", "visible", "head"))
     c.add_argument("--held-out", default="MOT20-01")
+
+    c = add("synthesize", synthesize, "render a small crowd dataset from a seed, for checks without a download")
+    c.add_argument("--output", required=True, help="dataset folder")
+    c.add_argument("--train", type=int, default=128, help="training images")
+    c.add_argument("--val", type=int, default=24, help="validation images")
+    c.add_argument("--size", type=int, default=192, help="side of the square images in pixels")
+    c.add_argument("--seed", type=int, default=0)
     return parser
 
 

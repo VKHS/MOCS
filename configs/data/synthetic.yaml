@@ -1,0 +1,19 @@
+# The recipes of the synthetic job, fine-tuned from the base detector above it in the chain (SYNTHETIC=1 scripts/run_all.sh).
+# An execution check on drawings: its numbers say nothing about the recipes.
+train:
+  task: detect
+  model: runs/synthetic/base.pt
+  data: datasets/synthetic/data.yaml
+  imgsz: 192
+  epochs: 6
+  batch: 16
+  optimizer: AdamW
+  lr0: 0.0005
+  cos_lr: true
+  warmup_epochs: 0
+  mosaic: 0.0
+  close_mosaic: 0
+  amp: false
+  plots: false
+  workers: 0
+  project: runs/synthetic
