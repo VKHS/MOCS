@@ -1,0 +1,42 @@
+MOCS
+Copyright (c) 2026 Abdolvahab Khalili Sadaghiani and Jose Nunez-Yanez
+All rights reserved.
+
+This notice covers the whole repository, in this and every earlier version:
+source code, configuration, tests, documentation, figures, data, stored results
+and reported values.
+
+1. Rights reserved. The authors reserve all rights, including copyright,
+   database rights and any patent rights. Without their prior written
+   permission, and except where the law allows it without their consent, nobody
+   may use, copy, modify, publish, distribute, sublicense or sell any part of
+   this repository, or create works based on it. This applies to commercial and
+   non-commercial purposes.
+
+2. Peer review. The manuscript that belongs to this repository is under review.
+   Its editors and reviewers may view, download and run the contents for the
+   sole purpose of evaluating that manuscript. They may not pass the contents
+   on or use them for anything else.
+
+3. Data mining and AI training. The authors expressly reserve the rights of
+   reproduction and extraction for text and data mining, including the training
+   of artificial intelligence models, under Article 4(3) of Directive (EU)
+   2019/790.
+
+4. GitHub. The Terms of Service of GitHub allow its users to view a public
+   repository and to fork it on GitHub. Viewing or forking gives no other right.
+
+5. Third-party material. Packages, checkpoints and datasets that this repository
+   uses or names keep their own licenses. The YOLO26 integration builds on
+   Ultralytics, which is distributed under AGPL-3.0. Where such a license
+   requires other terms for a part of this repository, those terms apply to
+   that part only.
+
+6. Methods and results. They belong to the manuscript under review. Please
+   contact the authors before you build on them, and credit the manuscript
+   (see CITATION.cff).
+
+The contents are provided "as is", without warranty of any kind. The authors are
+not liable for any claim or damage that arises from their use.
+
+Requests for permission: abdolvahab.khalili.sadaghiani@liu.se
